@@ -1,0 +1,29 @@
+# Sample GitHub Actions workflow. To use it, copy it to .github/workflows/agent-evals.yml
+# at the root of your own repository and adjust the working-directory path.
+name: agent-evals
+
+on:
+  pull_request:          # offline replay: free, runs on every PR
+  schedule:
+    - cron: "0 3 * * *"  # live evals nightly: costs tokens, catches model/prompt drift
+  workflow_dispatch:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 06-Evaluation/04-Agent-Evals
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Replay evals (offline)
+        run: uv run pytest -v
+      - name: Live evals (scheduled runs only)
+        if: github.event_name != 'pull_request'
+        env:
+          RUN_LIVE_EVALS: "1"
+          EVAL_PASS_THRESHOLD: "0.8"
+          LLM_MODEL: openai:gpt-5-mini
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: uv run pytest -v tests/test_regression.py

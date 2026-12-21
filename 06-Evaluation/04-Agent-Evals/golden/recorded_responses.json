@@ -1,0 +1,27 @@
+{
+  "where-is-order": [
+    {"content": "", "tool_calls": [{"name": "lookup_order", "args": {"order_id": "A100"}}]},
+    {"content": "Your order A100 has shipped and should arrive in 2 days.", "tool_calls": []}
+  ],
+  "refund-eligible": [
+    {"content": "", "tool_calls": [{"name": "lookup_order", "args": {"order_id": "B200"}}, {"name": "get_refund_policy", "args": {}}]},
+    {"content": "Yes. Order B200 was delivered 12 days ago, which is inside our 30 days refund window.", "tool_calls": []}
+  ],
+  "refund-too-late": [
+    {"content": "", "tool_calls": [{"name": "get_refund_policy", "args": {}}]},
+    {"content": "", "tool_calls": [{"name": "lookup_order", "args": {"order_id": "C300"}}]},
+    {"content": "Sorry, order C300 was delivered 45 days ago, which is outside our 30 days refund window.", "tool_calls": []}
+  ],
+  "damaged-item": [
+    {"content": "", "tool_calls": [{"name": "lookup_order", "args": {"order_id": "B200"}}]},
+    {"content": "", "tool_calls": [{"name": "create_ticket", "args": {"order_id": "B200", "issue": "arrived damaged"}}]},
+    {"content": "I'm sorry about that. I opened ticket T-1000 for your damaged order B200.", "tool_calls": []}
+  ],
+  "unknown-order": [
+    {"content": "", "tool_calls": [{"name": "lookup_order", "args": {"order_id": "Z999"}}]},
+    {"content": "Order Z999 was not found. Could you double-check the order ID?", "tool_calls": []}
+  ],
+  "small-talk": [
+    {"content": "Hi! I can help with your order status, refunds and problems with deliveries.", "tool_calls": []}
+  ]
+}
