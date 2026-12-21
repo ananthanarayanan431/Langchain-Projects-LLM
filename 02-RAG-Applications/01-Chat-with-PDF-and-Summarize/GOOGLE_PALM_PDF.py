@@ -1,7 +1,8 @@
 """GOOGLE_PALM_PDF
 
 Converted from the Jupyter notebook GOOGLE_PALM_PDF.ipynb.
-Run it with: uv run python "GOOGLE_PALM_PDF.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "GOOGLE_PALM_PDF.py"
 """
 
 # !pip install langchain
@@ -38,11 +39,11 @@ text_splitter = RecursiveCharacterTextSplitter(
 
 text_chunks = text_splitter.split_documents(data)
 
-len(text_chunks)
+print(len(text_chunks))
 
 print(text_chunks[2])
 
-os.environ["GOOGLE_API_KEY"] = ""
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 embedding = GooglePalmEmbeddings()
 
@@ -67,21 +68,21 @@ query = "What is Data Science?"
 
 docs = docsearch.similarity_search(query,k=4)
 
-docs
+print(docs)
 
 llm = GooglePalm(temperature=0.7)
 
 QA = RetrievalQA.from_chain_type(llm=llm,chain_type="stuff",retriever=docsearch.as_retriever())
 
-QA.run(query)
+print(QA.run(query))
 
 query1 = "Why we should study Data Science?"
 
-QA.run(query1)
+print(QA.run(query1))
 
 query2 = "Difference between Machine learning and Data science"
 
-QA.run(query2)
+print(QA.run(query2))
 
 while True:
   user_input = input("Input Prompt:")

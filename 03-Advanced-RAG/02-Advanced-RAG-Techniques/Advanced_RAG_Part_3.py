@@ -1,7 +1,8 @@
 """Advanced_RAG_Part_3
 
 Converted from the Jupyter notebook Advanced_RAG_Part_3.ipynb.
-Run it with: uv run python "Advanced_RAG_Part_3.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "Advanced_RAG_Part_3.py"
 """
 
 # !pip install -q langchain_experimental langchain_core google-generativeai==0.3.1 google-ai-generativelanguage==0.4.0 langchain-google-genai
@@ -11,7 +12,7 @@ Run it with: uv run python "Advanced_RAG_Part_3.py"
 
 import os
 
-os.environ['GOOGLE_API_KEY'] = ""
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 # !pip show langchain-google-genai
 
@@ -24,7 +25,7 @@ os.environ['GOOGLE_API_KEY'] = ""
 import os
 import google.generativeai as genai
 
-genai.configure(api_key="")
+genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
 
 from langchain.retrievers import BM25Retriever, EnsembleRetriever
 from langchain.schema import Document
@@ -50,18 +51,18 @@ cricket_doc_list = [
 bm25_retriever = BM25Retriever.from_texts(cricket_doc_list)
 bm25_retriever.k=2
 
-bm25_retriever.get_relevant_documents("Cricket")
+print(bm25_retriever.get_relevant_documents("Cricket"))
 
-bm25_retriever.get_relevant_documents("a sports")
+print(bm25_retriever.get_relevant_documents("a sports"))
 
-bm25_retriever.dict
+print(bm25_retriever.dict)
 
 # Embeddings - Dense retrievers FAISS
 
 faiss_vectorstore = FAISS.from_texts(cricket_doc_list,embeddings)
 faiss_retriever = faiss_vectorstore.as_retriever(search_kwargs={"k": 2})
 
-faiss_retriever.get_relevant_documents("A Playing Cricket")
+print(faiss_retriever.get_relevant_documents("A Playing Cricket"))
 
 # Ensemble Retriever
 
@@ -70,7 +71,7 @@ ensemble_retriever = EnsembleRetriever(retrievers=[bm25_retriever, faiss_retriev
 
 docs = ensemble_retriever.get_relevant_documents("Playing Cricket")
 
-docs
+print(docs)
 
 docs = ensemble_retriever.get_relevant_documents("Sachin Tendulkar")
-docs
+print(docs)

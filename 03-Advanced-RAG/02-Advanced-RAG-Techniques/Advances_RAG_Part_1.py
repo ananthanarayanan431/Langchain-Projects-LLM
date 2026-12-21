@@ -1,7 +1,8 @@
 """Advances_RAG_Part_1
 
 Converted from the Jupyter notebook Advances_RAG_Part_1.ipynb.
-Run it with: uv run python "Advances_RAG_Part_1.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "Advances_RAG_Part_1.py"
 """
 
 # !pip -q install langchain huggingface_hub openai google-search-results tiktoken chromadb lark
@@ -11,14 +12,14 @@ Run it with: uv run python "Advances_RAG_Part_1.py"
 
 import os
 
-os.environ['GOOGLE_API_KEY']=""
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 # !pip show langchain langchain-core
 
 import os
 import google.generativeai as genai
 
-genai.configure(api_key="")
+genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
 
 from langchain_google_genai.embeddings import GoogleGenerativeAIEmbeddings
 from langchain_google_genai.chat_models import ChatGoogleGenerativeAI
@@ -112,15 +113,15 @@ retriever = SelfQueryRetriever.from_llm(
     verbose=True
 )
 
-retriever.get_relevant_documents("What are some red wines")
+print(retriever.get_relevant_documents("What are some red wines"))
 
-retriever.get_relevant_documents("I want a wine that has fruity nodes")
+print(retriever.get_relevant_documents("I want a wine that has fruity nodes"))
 
-retriever.get_relevant_documents("I want a wine that has fruity nodes and has a rating above 97")
+print(retriever.get_relevant_documents("I want a wine that has fruity nodes and has a rating above 97"))
 
-retriever.get_relevant_documents("What wines come from Italy?")
+print(retriever.get_relevant_documents("What wines come from Italy?"))
 
-retriever.get_relevant_documents("What's a wine after 2015 but before 2020 that's all earthy")
+print(retriever.get_relevant_documents("What's a wine after 2015 but before 2020 that's all earthy"))
 
 # ## **Using Filter K**
 
@@ -133,6 +134,6 @@ retriever = SelfQueryRetriever.from_llm(
     verbose=True,
 )
 
-retriever.get_relevant_documents("what are two that have a rating above 97")
+print(retriever.get_relevant_documents("what are two that have a rating above 97"))
 
 print("By deafult the value of K is 2")

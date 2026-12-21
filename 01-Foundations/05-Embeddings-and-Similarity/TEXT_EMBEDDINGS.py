@@ -1,14 +1,18 @@
 """TEXT_EMBEDDINGS
 
 Converted from the Jupyter notebook TEXT_EMBEDDINGS.ipynb.
-Run it with: uv run python "TEXT_EMBEDDINGS.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "TEXT_EMBEDDINGS.py"
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install openai langchain
 
 import os
 
-os.environ['OPENAI_API_KEY']="Your-Key"
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 from langchain.embeddings import OpenAIEmbeddings
 
@@ -49,6 +53,6 @@ from scipy.spatial.distance import cosine
 
 df['similarity score'] = df['embedding'].apply(lambda x: cosine(x, text_embedding))
 
-df.head(10)
+print(df.head(10))
 
-df.sort_values('similarity score',ascending=False).head(10)
+print(df.sort_values('similarity score',ascending=False).head(10))

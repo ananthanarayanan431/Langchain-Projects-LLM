@@ -1,7 +1,11 @@
 """Advanced_RAG_Part_5
 
 Converted from the Jupyter notebook Advanced_RAG_Part_5.ipynb.
-Run it with: uv run python "Advanced_RAG_Part_5.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "Advanced_RAG_Part_5.py"
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip -q install langchain huggingface_hub openai google-search-results tiktoken chromadb lark
@@ -14,7 +18,7 @@ Run it with: uv run python "Advanced_RAG_Part_5.py"
 
 import os
 
-os.environ["OPENAI_API_KEY"] = ""
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 # # **Hypothetical Document Embeddings (HyDE)**
 #
@@ -35,7 +39,7 @@ embeddings = HypotheticalDocumentEmbedder.from_llm(llm,
                                                    prompt_key="web_search"
                                                    )
 
-embeddings.llm_chain.prompt
+print(embeddings.llm_chain.prompt)
 
 langchain.debug = True
 
@@ -93,7 +97,7 @@ text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=20)
 
 texts = text_splitter.split_documents(docs) #split_text
 
-texts
+print(texts)
 
 prompt_template = """Please answer the user's question as related to Large Language Models
 Question: {question}

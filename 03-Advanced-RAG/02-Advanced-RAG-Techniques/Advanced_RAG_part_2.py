@@ -1,7 +1,11 @@
 """Advanced_RAG_part_2
 
 Converted from the Jupyter notebook Advanced_RAG_part_2.ipynb.
-Run it with: uv run python "Advanced_RAG_part_2.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "Advanced_RAG_part_2.py"
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install -q langchain_experimental langchain_core google-generativeai==0.3.1 google-ai-generativelanguage==0.4.0 langchain-google-genai
@@ -14,14 +18,14 @@ Run it with: uv run python "Advanced_RAG_part_2.py"
 
 import os
 
-os.environ['GOOGLE_API_KEY']=""
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 # !pip show langchain-google-genai
 
 import os
 import google.generativeai as genai
 
-genai.configure(api_key="")
+genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
 
 # **Parent Document Retriever**
 #
@@ -57,9 +61,9 @@ docs = []
 for l in loaders:
     docs.extend(l.load())
 
-len(docs)
+print(len(docs))
 
-docs[0]
+print(docs[0])
 
 # # **Retrieving Full Docments rathere than Chunks**
 
@@ -80,21 +84,21 @@ full_doc_retriever = ParentDocumentRetriever(
     child_splitter=child_spitter,
 )
 
-full_doc_retriever.add_documents(docs, ids=None)
+print(full_doc_retriever.add_documents(docs, ids=None))
 
-list(store.yield_keys())
+print(list(store.yield_keys()))
 
 sub_docs = vectorstore.similarity_search("what is langsmith", k=2)
 
-len(sub_docs)
+print(len(sub_docs))
 
 print(sub_docs[0].page_content)
 
 retrieved_docs = full_doc_retriever.get_relevant_documents("what is langsmith")
 
-len(retrieved_docs[0].page_content)
+print(len(retrieved_docs[0].page_content))
 
-retrieved_docs[0].page_content
+print(retrieved_docs[0].page_content)
 
 # # **Retrieving Larger Chunks**
 
@@ -120,21 +124,21 @@ big_chunks_retriever = ParentDocumentRetriever(
     parent_splitter=parent_splitter,
 )
 
-big_chunks_retriever.add_documents(docs)
+print(big_chunks_retriever.add_documents(docs))
 
-len(list(store.yield_keys()))
+print(len(list(store.yield_keys())))
 
 sub_docs = vectorstore.similarity_search("what is langsmith")
 
-len(sub_docs)
+print(len(sub_docs))
 
 print(sub_docs[0].page_content)
 
 retrieved_docs = big_chunks_retriever.get_relevant_documents("what is langsmith")
 
-len(retrieved_docs)
+print(len(retrieved_docs))
 
-len(retrieved_docs[0].page_content)
+print(len(retrieved_docs[0].page_content))
 
 print(retrieved_docs[0].page_content)
 
@@ -152,4 +156,4 @@ qa = RetrievalQA.from_chain_type(
 
 query = "What is Langsmith?"
 
-qa.run(query)
+print(qa.run(query))

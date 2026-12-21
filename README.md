@@ -67,6 +67,7 @@ uv run streamlit run app.py           # Streamlit apps
 | `huggingface` | `uv sync --extra huggingface` | Local Hugging Face models (PyTorch, Transformers, sentence-transformers). Large download. |
 | `finetune` | `uv sync --extra finetune` | 07 · Fine-tuning (PEFT, TRL). Training needs an NVIDIA GPU. |
 | `whisper` | `uv sync --extra whisper` | Whisper transcription (needs `ffmpeg` installed) |
+| `deeplake` | `uv sync --extra deeplake` | 01/02 · Deep Lake vector store examples (`vector_embeddings_lang.py`, `Langchain101.py`, `youtube_langchain.py`) |
 | all of them | `uv sync --all-extras` | Everything |
 
 Combine extras like this: `uv sync --extra agents --extra eval`.

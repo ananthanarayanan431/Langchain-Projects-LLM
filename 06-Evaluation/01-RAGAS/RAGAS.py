@@ -1,7 +1,11 @@
 """RAGAS
 
 Converted from the Jupyter notebook RAGAS.ipynb.
-Run it with: uv run python "RAGAS.py"
+Run it from this folder (after `uv sync --extra eval` at the repo root):
+    uv run python "RAGAS.py"
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install -q llama-index-llms-openai llama-index ragas
@@ -53,10 +57,10 @@ testset=generator.generate_with_llamaindex_docs(
 )
 
 df=testset.to_pandas()
-df.head()
+print(df.head())
 
 ds=testset.to_dataset()
-ds
+print(ds)
 
 vector_index=VectorStoreIndex.from_documents(documents=document)
 vector_index.storage_context.persist(persist_dir=PATH)
@@ -111,4 +115,4 @@ result=evaluate(
 #dataset['answer'] is done
 
 ans = result.to_pandas()
-ans.head()
+print(ans.head())

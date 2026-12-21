@@ -1,7 +1,11 @@
 """Advanced_RAG_6
 
 Converted from the Jupyter notebook Advanced_RAG_6.ipynb.
-Run it with: uv run python "Advanced_RAG_6.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "Advanced_RAG_6.py"
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install -q langchain_experimental langchain_core google-generativeai==0.3.1 google-ai-generativelanguage==0.4.0 langchain-google-genai
@@ -11,7 +15,7 @@ Run it with: uv run python "Advanced_RAG_6.py"
 
 import os
 
-os.environ['GOOGLE_API_KEY']=""
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 import os
 import requests
@@ -61,7 +65,7 @@ download(url, folder)
 import os
 import google.generativeai as genai
 
-genai.configure(api_key="")
+genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
 
 from langchain_google_genai.embeddings import GoogleGenerativeAIEmbeddings
 from langchain_google_genai.chat_models import ChatGoogleGenerativeAI
@@ -80,9 +84,9 @@ from langchain.document_loaders import TextLoader
 loader = DirectoryLoader('/content/singapore_text/Textfiles3/English/', glob="*.txt", show_progress=False)
 docs = loader.load()
 
-len(docs)
+print(len(docs))
 
-docs[0]
+print(docs[0])
 
 raw_text = ""
 
@@ -100,9 +104,9 @@ text_splitter = RecursiveCharacterTextSplitter(
 
 texts = text_splitter.split_text(raw_text)
 
-len(texts)
+print(len(texts))
 
-texts[1]
+print(texts[1])
 
 # !pip install -q hnswlib==0.7.0 chroma-hnswlib==0.7.1 chromadb==0.4.3
 
@@ -115,17 +119,17 @@ from langchain.vectorstores.faiss import FAISS
 
 vectorstore = FAISS.from_texts(texts,embeddings)
 
-vectorstore.save_local("index")
+print(vectorstore.save_local("index"))
 
 vectorstore = FAISS.load_local("index",embeddings)
 
 query = "Tell me about Universal Studios Singapore?"
 
-vectorstore.similarity_search(query, k=5)
+print(vectorstore.similarity_search(query, k=5))
 
 retriever = vectorstore.as_retriever(k=5) # can add mmr fetch_k=20, search_type="mmr"
 
-retriever.get_relevant_documents(query)[1]
+print(retriever.get_relevant_documents(query)[1])
 
 from operator import itemgetter
 
@@ -171,7 +175,7 @@ prompt = ChatPromptTemplate(
         ]
     )
 
-prompt
+print(prompt)
 
 generate_queries = (
     prompt
@@ -209,9 +213,9 @@ ragfusion_chain = generate_queries | retriever.map() | reciprocal_rank_fusion
 import langchain
 langchain.debug = True
 
-ragfusion_chain.input_schema.schema()
+print(ragfusion_chain.input_schema.schema())
 
-ragfusion_chain.invoke({"question": original_query})
+print(ragfusion_chain.invoke({"question": original_query}))
 
 from langchain.schema.runnable import RunnablePassthrough
 template = """Answer the question based only on the following context:
@@ -231,6 +235,6 @@ full_rag_fusion_chain = (
     | StrOutputParser()
 )
 
-full_rag_fusion_chain.input_schema.schema()
+print(full_rag_fusion_chain.input_schema.schema())
 
-full_rag_fusion_chain.invoke({"question": "Tell me about Universal Studio Singapore?"})
+print(full_rag_fusion_chain.invoke({"question": "Tell me about Universal Studio Singapore?"}))

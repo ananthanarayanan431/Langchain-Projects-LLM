@@ -1,14 +1,15 @@
 """vector_embeddings_lang
 
 Converted from the Jupyter notebook vector_embeddings_lang.ipynb.
-Run it with: uv run python "vector_embeddings_lang.py"
+Run it from this folder (after `uv sync --extra deeplake` at the repo root):
+    uv run python "vector_embeddings_lang.py"
 """
 
 # !pip install langchain==0.0.208 deeplake openai==0.27.8 tiktoken scikit-learn
 
 import os
 
-os.environ['OPENAI_API_KEY']="sk-"
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 import openai
 import numpy as np
@@ -30,14 +31,14 @@ query = "A cat is sitting on a mat."
 query_embedding = embeddings.embed_query(query)
 
 similarity_scores = cosine_similarity([query_embedding], document_embeddings)[0]
-similarity_scores
+print(similarity_scores)
 
 most_similar_index = np.argmax(similarity_scores)
 most_similar_document = documents[most_similar_index]
 
-most_similar_index
+print(most_similar_index)
 
-most_similar_document
+print(most_similar_document)
 
 print(f"Most similar document to the query '{query}':")
 print(most_similar_document)
@@ -55,7 +56,7 @@ hf = HuggingFaceEmbeddings(model_name=model_name,
 documents = ["Document 1", "Document 2", "Document 3"]
 doc_embeddings = hf.embed_documents(documents)
 
-len(doc_embeddings)
+print(len(doc_embeddings))
 
 # !pip install cohere
 
@@ -63,8 +64,7 @@ import cohere
 from langchain.embeddings import CohereEmbeddings
 
 cohere = CohereEmbeddings(
-	model="embed-multilingual-v2.0",
-	cohere_api_key=""
+	model="embed-multilingual-v2.0",  # reads COHERE_API_KEY from the environment
 )
 
 texts = [
@@ -89,7 +89,6 @@ for text, embedding in zip(texts, document_embeddings):
 
 import os
 
-os.environ['ACTIVELOOP_TOKEN']="..-"
 
 from langchain.embeddings.openai import OpenAIEmbeddings
 from langchain.vectorstores import DeepLake
@@ -115,7 +114,7 @@ dataset_path = f"hub://{my_activeloop_org_id}/{my_activeloop_dataset_name}"
 db = DeepLake(dataset_path=dataset_path, embedding_function=embeddings)
 
 
-db.add_documents(docs)
+print(db.add_documents(docs))
 
 retriever = db.as_retriever()
 
@@ -123,4 +122,4 @@ model = ChatOpenAI(model='gpt-3.5-turbo')
 
 qa_chain = RetrievalQA.from_llm(model, retriever=retriever)
 
-qa_chain.run("When was Michael Jordan born?")
+print(qa_chain.run("When was Michael Jordan born?"))

@@ -1,7 +1,8 @@
 """Test_FINE_TUNE_MODEL
 
 Converted from the Jupyter notebook Test_FINE_TUNE_MODEL.ipynb.
-Run it with: uv run python "Test_FINE_TUNE_MODEL.py"
+Written for Google Colab: it needs a GPU or Colab-only helpers.
+Paste it into a Colab notebook and run the commented `pip install` lines first.
 """
 
 # !pip install transformers accelerate

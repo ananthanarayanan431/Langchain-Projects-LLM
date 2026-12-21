@@ -1,10 +1,11 @@
 """promptingEngineering_part1
 
 Converted from the Jupyter notebook promptingEngineering_part1.ipynb.
-Run it with: uv run python "promptingEngineering_part1.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "promptingEngineering_part1.py"
 """
 
-# !pip install -q openai==0.28 tikoken
+# !pip install -q openai tiktoken
 
 # !pip install python-dotenv
 
@@ -16,17 +17,18 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# API configuration
-openai.api_key = "sk-"
+# API configuration: OPENAI_API_KEY comes from the repo-root .env
+import llm_config  # loads API keys from the repo-root .env into os.environ
+client = openai.OpenAI()
 
 def get_completion(messages, model="gpt-3.5-turbo", temperature=0, max_tokens=300):
-    response = openai.ChatCompletion.create(
+    response = client.chat.completions.create(
         model=model,
         messages=messages,
         temperature=temperature,
         max_tokens=max_tokens,
     )
-    return response.choices[0].message["content"]
+    return response.choices[0].message.content
 
 # Be Clear and Specific
 
@@ -116,7 +118,7 @@ message = [
     }
 ]
 
-IPython.display.Markdown("```python" + get_completion(message) + "\n```")
+print("```python" + get_completion(message) + "\n```")
 
 # Specify Ouput Format
 

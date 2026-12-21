@@ -1,15 +1,18 @@
 """summary_PDF_ANY
 
 Converted from the Jupyter notebook summary_PDF_ANY.ipynb.
-Run it with: uv run python "summary_PDF_ANY.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "summary_PDF_ANY.py"
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install -q gradio openai pypdf tiktoken langchain
 
 import os
 
-openai_key=""
-os.environ['OPENAI_API_KEY']= openai_key
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 from langchain.llms import OpenAI
 from langchain.callbacks import get_openai_callback
@@ -24,21 +27,23 @@ import openai
 
 # !wget https://s3.amazonaws.com/static.nomic.ai/gpt4all/2023_GPT4All_Technical_Report.pdf
 
-loader=PyPDFLoader("/content/2023_GPT4All_Technical_Report.pdf")
-
-docs=loader.load()
-
-# print(docs)
-
-text_splitter=RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
-
-texts=text_splitter.split_documents(docs)
-
 llm = OpenAI(temperature=0.5)
 
-chain=load_summarize_chain(llm, chain_type='map_reduce', verbose=True)
+SAMPLE_PDF = "/content/2023_GPT4All_Technical_Report.pdf"
+if os.path.exists(SAMPLE_PDF):  # optional sample run: download the PDF first (see the wget line above)
+    loader=PyPDFLoader(SAMPLE_PDF)
 
-chain.run(texts)
+    docs=loader.load()
+
+    # print(docs)
+
+    text_splitter=RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+
+    texts=text_splitter.split_documents(docs)
+
+    chain=load_summarize_chain(llm, chain_type='map_reduce', verbose=True)
+
+    print(chain.run(texts))
 
 def summarize_pdf(pdf_file_path):
   loader=PyPDFLoader(pdf_file_path)

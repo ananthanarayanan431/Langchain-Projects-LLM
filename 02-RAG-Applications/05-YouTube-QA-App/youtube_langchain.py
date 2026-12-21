@@ -1,7 +1,8 @@
 """youtube_langchain
 
 Converted from the Jupyter notebook youtube_langchain.ipynb.
-Run it with: uv run python "youtube_langchain.py"
+Run it from this folder (after `uv sync --extra whisper` at the repo root):
+    uv run python "youtube_langchain.py"
 """
 
 # !pip install -q yt_dlp deeplake langchain openai
@@ -25,7 +26,7 @@ def download_youtube(url):
     result = ydl.extract_info(url, download=True)
 
 url = "https://www.youtube.com/watch?v=aU-8BbPRqbo"
-download_youtube(url)
+print(download_youtube(url))
 
 import whisper
 

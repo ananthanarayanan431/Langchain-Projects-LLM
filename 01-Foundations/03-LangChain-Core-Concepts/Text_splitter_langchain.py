@@ -1,7 +1,11 @@
 """Text_splitter_langchain
 
 Converted from the Jupyter notebook Text_splitter_langchain.ipynb.
-Run it with: uv run python "Text_splitter_langchain.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "Text_splitter_langchain.py"
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install -q langchain==0.0.208 deeplake openai tiktoken

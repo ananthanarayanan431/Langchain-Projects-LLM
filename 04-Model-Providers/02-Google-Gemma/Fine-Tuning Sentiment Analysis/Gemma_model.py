@@ -1,7 +1,11 @@
 """Gemma_model
 
 Converted from the Jupyter notebook Gemma_model.ipynb.
-Run it with: uv run python "Gemma_model.py"
+Written for Google Colab: it needs a GPU or Colab-only helpers.
+Paste it into a Colab notebook and run the commented `pip install` lines first.
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install -q -U torch --index-url https://download.pytorch.org/whl/cu117
@@ -13,11 +17,10 @@ Run it with: uv run python "Gemma_model.py"
 # !pip install -q -U git+https://github.com/huggingface/peft
 
 import os
-os.environ["CUDA_VISIBLE_DEVICES"] = "0"
-os.environ["TOKENIZERS_PARALLELISM"] = "false"
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 import warnings
-warnings.filterwarnings("ignore")
+print(warnings.filterwarnings("ignore"))
 
 import numpy as np
 import pandas as pd
@@ -76,7 +79,7 @@ df = pd.read_csv(filename,
                  names=["sentiment", "text"],
                  encoding="utf-8", encoding_errors="replace")
 
-df
+print(df)
 
 X_train = list()
 X_test = list()
@@ -184,7 +187,7 @@ def predict(X_test, model, tokenizer):
 
 y_pred = predict(X_test, model, tokenizer)
 
-evaluate(y_true, y_pred)
+print(evaluate(y_true, y_pred))
 
 peft_config = LoraConfig(
     lora_alpha=16,
@@ -238,7 +241,7 @@ trainer.train()
 trainer.model.save_pretrained("trained-model")
 
 y_pred = predict(X_test, model, tokenizer)
-evaluate(y_true, y_pred)
+print(evaluate(y_true, y_pred))
 
 evaluation = pd.DataFrame({'text': X_test["text"],
                            'y_true':y_true,

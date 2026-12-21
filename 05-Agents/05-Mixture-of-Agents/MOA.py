@@ -1,7 +1,8 @@
 """MOA
 
 Converted from the Jupyter notebook MOA.ipynb.
-Run it with: uv run python "MOA.py"
+Run it from this folder (after `uv sync --extra agents` at the repo root):
+    uv run python "MOA.py"
 """
 
 # pip install -q llama-index-packs-mixture-of-agents

@@ -1,25 +1,28 @@
 """prompEngineering_part_2
 
 Converted from the Jupyter notebook prompEngineering_part_2.ipynb.
-Run it with: uv run python "prompEngineering_part_2.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "prompEngineering_part_2.py"
 """
 
-# !pip install -q openai==0.28 langchain google-search-results chromadb tiktoken
+# !pip install -q openai langchain google-search-results chromadb tiktoken
 
 import openai
 import os
 import IPython
 
-openai.api_key = "sk-"
+# OPENAI_API_KEY (and SERPAPI_API_KEY for ReAct) come from the repo-root .env
+import llm_config  # loads API keys from the repo-root .env into os.environ
+client = openai.OpenAI()
 
 def get_completion(messages, model="gpt-3.5-turbo", temperature=0, max_tokens=300):
-    response = openai.ChatCompletion.create(
+    response = client.chat.completions.create(
         model=model,
         messages=messages,
         temperature=temperature,
         max_tokens=max_tokens,
     )
-    return response.choices[0].message["content"]
+    return response.choices[0].message.content
 
 # Few-shot In-Context Learning
 
@@ -209,16 +212,13 @@ from langchain.agents import AgentType
 from langchain.llms import OpenAI
 from langchain.agents import initialize_agent
 
-os.environ['OPENAI_API_KEY'] = "sk-"
-os.environ["SERPAPI_API_KEY"] = ""
-
 llm = OpenAI(temperature=0)
 
 # tools
 tools = load_tools(["serpapi", "llm-math"], llm=llm)
 agent = initialize_agent(tools, llm , agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION, verbose=True)
 
-agent.run("Which team won the 2023 cricket world cup finals?")
+print(agent.run("Which team won the 2023 cricket world cup finals?"))
 
 # RAG / Data Augmentation
 
@@ -249,4 +249,4 @@ query = "What is the course about?"
 docs = docsearch.similarity_search(query)
 
 chain = load_qa_with_sources_chain(OpenAI(temperature=0), chain_type="stuff")
-chain({"input_documents": docs, "question": query}, return_only_outputs=True)
+print(chain({"input_documents": docs, "question": query}, return_only_outputs=True))

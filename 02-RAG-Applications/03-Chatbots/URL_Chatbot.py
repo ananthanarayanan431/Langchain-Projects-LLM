@@ -1,7 +1,8 @@
 """URL_Chatbot
 
 Converted from the Jupyter notebook URL_Chatbot.ipynb.
-Run it with: uv run python "URL_Chatbot.py"
+Written for Google Colab: it needs a GPU or Colab-only helpers.
+Paste it into a Colab notebook and run the commented `pip install` lines first.
 """
 
 # !pip -q install langchain
@@ -43,7 +44,7 @@ import nltk
 nltk.download('punkt')
 nltk.download('averaged_perceptron_tagger')
 
-os.environ['OPENAI_API_KEY']=""
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 URLs=[
     'https://blog.gopenai.com/paper-review-llama-2-open-foundation-and-fine-tuned-chat-models-23e539522acb',
@@ -56,9 +57,9 @@ URLs=[
 loaders=UnstructuredURLLoader(urls=URLs)
 data=loaders.load()
 
-data
+print(data)
 
-len(data)
+print(len(data))
 
 text_splitter=CharacterTextSplitter(separator='\n',
                                     chunk_size=1000,
@@ -67,14 +68,14 @@ text_splitter=CharacterTextSplitter(separator='\n',
 
 text_chunks=text_splitter.split_documents(data)
 
-len(text_chunks)
+print(len(text_chunks))
 
-text_chunks[3]
+print(text_chunks[3])
 
 embeddings=HuggingFaceEmbeddings()
 
 query_result = embeddings.embed_query("Hello world")
-len(query_result)
+print(len(query_result))
 
 embeddings = OpenAIEmbeddings()
 
@@ -93,7 +94,7 @@ vectorstore=FAISS.from_documents(text_chunks, embeddings)
 #vectorstore=Pinecone.from_documents(text_chunks, embeddings, index_name=index_name)
 
 llm=ChatOpenAI()
-llm
+print(llm)
 
 notebook_login()
 
@@ -123,41 +124,41 @@ pipe = pipeline("text-generation",
 
 llm=HuggingFacePipeline(pipeline=pipe, model_kwargs={'temperature':0})
 
-llm.predict("Please provide a concise summary of the Book Alchemist")
+print(llm.predict("Please provide a concise summary of the Book Alchemist"))
 
 chain = RetrievalQAWithSourcesChain.from_llm(llm=llm, retriever=vectorstore.as_retriever())
 
 result=chain({"question": "How good is Vicuna?"}, return_only_outputs=True)
 
-result['answer']
+print(result['answer'])
 
 wrapped_text = textwrap.fill(result['answer'], width=500)
 
-wrapped_text
+print(wrapped_text)
 
 result=chain({"question": "How does Llama 2 outperforms other models"}, return_only_outputs=True)
 
-result['answer']
+print(result['answer'])
 
 wrapped_text = textwrap.fill(result['answer'], width=500)
 
-wrapped_text
+print(wrapped_text)
 
 result=chain({"question": "What is is stableLM?"}, return_only_outputs=True)
 
-result['answer']
+print(result['answer'])
 
 wrapped_text = textwrap.fill(result['answer'], width=500)
 
-wrapped_text
+print(wrapped_text)
 
 result=chain({"question": "Can you please share some details about MPT-7b Model"}, return_only_outputs=True)
 
-result['answer']
+print(result['answer'])
 
 wrapped_text = textwrap.fill(result['answer'], width=100)
 
-wrapped_text
+print(wrapped_text)
 
 while True:
   query=input(f"Prompt: ")

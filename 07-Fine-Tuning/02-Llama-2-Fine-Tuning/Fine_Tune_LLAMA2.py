@@ -1,7 +1,8 @@
 """Fine_Tune_LLAMA2
 
 Converted from the Jupyter notebook Fine_Tune_LLAMA2.ipynb.
-Run it with: uv run python "Fine_Tune_LLAMA2.py"
+Written for Google Colab: it needs a GPU or Colab-only helpers.
+Paste it into a Colab notebook and run the commented `pip install` lines first.
 """
 
 # !pip install -q accelerate==0.21.0 peft==0.4.0 bitsandbytes==0.40.2 transformers==4.31.0 trl==0.4.7

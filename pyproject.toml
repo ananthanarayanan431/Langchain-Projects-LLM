@@ -24,6 +24,10 @@ dependencies = [
     "faiss-cpu",
     "chromadb",
     "pinecone",
+    "docarray",  # DocArrayInMemorySearch (Gemini & LangChain)
+    # retrieval & embeddings
+    "rank-bm25",  # BM25Retriever (hybrid search)
+    "cohere",
     # documents & data
     "pypdf",
     "PyPDF2",
@@ -102,6 +106,8 @@ apps = [
     "llama-index-llms-groq",
     "llama-index-llms-openai",
 ]
+# Deep Lake vector store (the LangChain integration needs the 3.x client)
+deeplake = ["deeplake<4"]
 # Whisper speech-to-text (needs ffmpeg installed on your system)
 whisper = ["openai-whisper"]
 

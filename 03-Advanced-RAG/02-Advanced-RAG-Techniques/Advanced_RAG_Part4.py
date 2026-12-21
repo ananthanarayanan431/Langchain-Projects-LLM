@@ -1,7 +1,11 @@
 """Advanced_RAG_Part4
 
 Converted from the Jupyter notebook Advanced_RAG_Part4.ipynb.
-Run it with: uv run python "Advanced_RAG_Part4.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "Advanced_RAG_Part4.py"
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install -q langchain_experimental langchain_core google-generativeai==0.3.1 google-ai-generativelanguage==0.4.0 langchain-google-genai
@@ -14,7 +18,7 @@ Run it with: uv run python "Advanced_RAG_Part4.py"
 
 import os
 
-os.environ['GOOGLE_API_KEY']=""
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 # !pip show langchain-google-genai
 
@@ -24,7 +28,7 @@ os.environ['GOOGLE_API_KEY']=""
 import os
 import google.generativeai as genai
 
-genai.configure(api_key="")
+genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
 
 from langchain.vectorstores import FAISS
 
@@ -48,7 +52,7 @@ docs = []
 for l in loaders:
     docs.extend(l.load())
 
-len(docs)
+print(len(docs))
 
 text_splitter = RecursiveCharacterTextSplitter(
     chunk_size=1000,
@@ -71,7 +75,7 @@ retriever = FAISS.from_documents(
 
 docs = retriever.get_relevant_documents("What is LangSmith?")
 
-pretty_print_docs(docs)
+print(pretty_print_docs(docs))
 
 # # **LLMChainExtractor + Contextual compression**
 
@@ -92,11 +96,11 @@ compression_retriever = ContextualCompressionRetriever(
     base_retriever=retriever
 )
 
-compressor.llm_chain.prompt
+print(compressor.llm_chain.prompt)
 
 compressed_docs = compression_retriever.get_relevant_documents("What is Langsmith?")
 
-pretty_print_docs(compressed_docs)
+print(pretty_print_docs(compressed_docs))
 
 # # **LLMChainFilter**
 
@@ -108,12 +112,12 @@ from langchain.retrievers.document_compressors import LLMChainFilter
 
 filter_ = LLMChainFilter.from_llm(llm)
 
-filter_.llm_chain.prompt
+print(filter_.llm_chain.prompt)
 
 compression_retriever = ContextualCompressionRetriever(base_compressor=filter_, base_retriever=retriever)
 
 compressed_docs = compression_retriever.get_relevant_documents("What is LangSmith")
-pretty_print_docs(compressed_docs)
+print(pretty_print_docs(compressed_docs))
 
 # # **EmbeddingsFilter**
 
@@ -128,7 +132,7 @@ embeddings_filter = EmbeddingsFilter(embeddings=embeddings, similarity_threshold
 compression_retriever = ContextualCompressionRetriever(base_compressor=embeddings_filter, base_retriever=retriever)
 
 compressed_docs = compression_retriever.get_relevant_documents("What is LangSmith")
-pretty_print_docs(compressed_docs)
+print(pretty_print_docs(compressed_docs))
 
 # # **Pipelines**
 
@@ -150,7 +154,7 @@ compression_retriever = ContextualCompressionRetriever(base_compressor=pipeline_
                                                        base_retriever=retriever)
 
 compressed_docs = compression_retriever.get_relevant_documents("What is LangSmith")
-pretty_print_docs(compressed_docs)
+print(pretty_print_docs(compressed_docs))
 
 pipeline_compressor = DocumentCompressorPipeline(
     transformers=[splitter, compressor, redundant_filter, relevant_filter]
@@ -160,4 +164,4 @@ compression_retriever = ContextualCompressionRetriever(base_compressor=pipeline_
                                                        base_retriever=retriever)
 
 compressed_docs = compression_retriever.get_relevant_documents("What is LangSmith")
-pretty_print_docs(compressed_docs)
+print(pretty_print_docs(compressed_docs))

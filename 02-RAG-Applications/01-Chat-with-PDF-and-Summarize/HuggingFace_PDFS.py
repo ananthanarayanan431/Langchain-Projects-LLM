@@ -1,7 +1,8 @@
 """HuggingFace_PDFS
 
 Converted from the Jupyter notebook HuggingFace_PDFS.ipynb.
-Run it with: uv run python "HuggingFace_PDFS.py"
+Written for Google Colab: it needs a GPU or Colab-only helpers.
+Paste it into a Colab notebook and run the commented `pip install` lines first.
 """
 
 # !pip install langchain
@@ -72,7 +73,7 @@ query = "What is Data Science?"
 
 docs = docsearch.similarity_search(query,k=4)
 
-docs
+print(docs)
 
 from huggingface_hub import notebook_login
 import torch
@@ -116,7 +117,7 @@ B_SYS, E_SYS = "<<SYS>>\n", "\n<</SYS>>\n\n"
 
 SYSTEM_PROMPT = B_SYS + SYSTEM_PROMPT + E_SYS
 
-SYSTEM_PROMPT
+print(SYSTEM_PROMPT)
 
 instruction = """
 {context}
@@ -126,7 +127,7 @@ Question: {question}
 
 template = B_INST + SYSTEM_PROMPT + instruction + E_INST
 
-template
+print(template)
 
 prompt = PromptTemplate(
     template=template,
@@ -143,7 +144,7 @@ qa_chain = RetrievalQA.from_chain_type(
 
 result = qa_chain("What is Data Science?")
 
-result['result']
+print(result['result'])
 
 while True:
     user_input=input(f"prompt:")

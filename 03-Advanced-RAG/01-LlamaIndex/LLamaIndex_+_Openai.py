@@ -1,7 +1,11 @@
 """LLamaIndex_+_Openai
 
 Converted from the Jupyter notebook LLamaIndex_+_Openai.ipynb.
-Run it with: uv run python "LLamaIndex_+_Openai.py"
+Run it from this folder (after `uv sync --extra llamaindex` at the repo root):
+    uv run python "LLamaIndex_+_Openai.py"
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install -q llama-index
@@ -11,21 +15,21 @@ Run it with: uv run python "LLamaIndex_+_Openai.py"
 
 import os
 
-os.environ['OPENAI_API_KEY']=""
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 from llama_index import VectorStoreIndex, SimpleDirectoryReader
 
 documents = SimpleDirectoryReader("/content/Data").load_data()
 
-documents
+print(documents)
 
 index = VectorStoreIndex.from_documents(documents,show_progress=True)
 
-index
+print(index)
 
 query_engine = index.as_query_engine()
 
-query_engine
+print(query_engine)
 
 from llama_index.retrievers import VectorIndexRetriever
 from llama_index.query_engine import RetrieverQueryEngine
@@ -45,7 +49,7 @@ response = query_engine.query("What is attention is all you need?")
 
 from llama_index.response.pprint_utils import pprint_response
 
-pprint_response(response,show_source=True)
+print(pprint_response(response,show_source=True))
 
 import os
 
@@ -72,4 +76,4 @@ response = query_engine.query("What are Transformer?")
 
 print(response)
 
-pprint_response(response)
+print(pprint_response(response))

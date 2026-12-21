@@ -1,14 +1,18 @@
 """Similar_words_app
 
 Converted from the Jupyter notebook Similar_words_app.ipynb.
-Run it with: uv run python "Similar_words_app.py"
+Run it from this folder (after `uv sync` at the repo root):
+    uv run python "Similar_words_app.py"
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install -q langchain openai tiktoken faiss-cpu
 
 import os
 
-os.environ['OPENAI_API_KEY']=""
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 from langchain.embeddings import OpenAIEmbeddings
 from langchain.vectorstores import FAISS

@@ -1,7 +1,8 @@
 """Mesop+Langchain+GroQ
 
 Converted from the Jupyter notebook Mesop+Langchain+GroQ.ipynb.
-Run it with: uv run python "Mesop+Langchain+GroQ.py"
+Written for Google Colab: it needs a GPU or Colab-only helpers.
+Paste it into a Colab notebook and run the commented `pip install` lines first.
 """
 
 # !pip -q install mesop
@@ -40,7 +41,7 @@ prompt=ChatPromptTemplate.from_messages([
 chain=prompt | chat
 
 response = chain.invoke({"text": "how are you today?", "memory": ""})
-response.content
+print(response.content)
 
 # # **Mesop + Simple Chat**
 

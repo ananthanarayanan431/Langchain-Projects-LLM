@@ -1,7 +1,8 @@
 """Tokens_Huggingface
 
 Converted from the Jupyter notebook Tokens_Huggingface.ipynb.
-Run it with: uv run python "Tokens_Huggingface.py"
+Written for Google Colab: it needs a GPU or Colab-only helpers.
+Paste it into a Colab notebook and run the commented `pip install` lines first.
 """
 
 # !pip install -q transformers einops accelerate langchain bitsandbytes
@@ -55,11 +56,11 @@ instruction = "Who won the T20 Cricket World Cup 2022"
 
 SYSTEM_PROMPT=B_SYS + DEFAULT_SYSTEM_PROMPT + E_SYS
 
-SYSTEM_PROMPT
+print(SYSTEM_PROMPT)
 
 template = B_INST + SYSTEM_PROMPT + instruction + E_INST
 
-template
+print(template)
 
 instruction = "Convert the following text from English to Tamil: \n\n{text}"
 
@@ -75,7 +76,7 @@ text ="How are you"
 
 LLM_Chain=LLMChain(llm=llm, prompt=prompt)
 
-LLM_Chain.run(text)
+print(LLM_Chain.run(text))
 
 instruction = "Convert the following text from English to Hindi: \n\n{text}"
 
@@ -83,7 +84,7 @@ CUSTOM_SYSTEM_PROMPT="You are an advanced assistant that excels at translation."
 
 SYSTEM_PROMPT=B_SYS+CUSTOM_SYSTEM_PROMPT+E_SYS
 
-SYSTEM_PROMPT
+print(SYSTEM_PROMPT)
 
 template=B_INST+SYSTEM_PROMPT+instruction+E_INST
 
@@ -97,7 +98,7 @@ LLM_Chain=LLMChain(llm=llm, prompt=prompt)
 
 output = LLM_Chain.run(text)
 
-output
+print(output)
 
 import textwrap
 wrapped_text = textwrap.fill(output, width=100)
@@ -107,7 +108,7 @@ instruction = "Summarize the following text for me : {text}"
 
 SYSTEM_PROMPT = B_SYS + DEFAULT_SYSTEM_PROMPT + E_SYS
 
-SYSTEM_PROMPT
+print(SYSTEM_PROMPT)
 
 template = B_INST + SYSTEM_PROMPT + instruction + E_INST
 
@@ -135,7 +136,7 @@ LLM_Chain = LLMChain(prompt=prompt, llm=llm)
 
 print(template)
 
-LLM_Chain.run(text)
+print(LLM_Chain.run(text))
 
 instruction = "Summarize the following text for me : \n\n{text}"
 Custom_SYSTEM_PROMPT = "You are an expert in summarizing and expressing key ideas succintly"
@@ -151,7 +152,7 @@ LLM_Chain = LLMChain(prompt=prompt, llm=llm)
 
 output = LLM_Chain.run(text)
 
-output
+print(output)
 
 import textwrap
 wrapped_text = textwrap.fill(output, width=100)
@@ -170,7 +171,7 @@ If a question does not make any sense, or is not factually coherent, explain why
 
 SYSTEM_PROMPT=B_SYS + DEFAULT_SYSTEM_PROMPT + E_SYS
 
-SYSTEM_PROMPT
+print(SYSTEM_PROMPT)
 
 template = B_INST + SYSTEM_PROMPT + instruction + E_INST
 
@@ -180,7 +181,7 @@ prompt = PromptTemplate(input_variables={'book_name'}, template=template)
 
 LLM_Chain = LLMChain(llm=llm, prompt=prompt)
 
-LLM_Chain.run("Atomic Habits")
+print(LLM_Chain.run("Atomic Habits"))
 
 instruction = "Please provide the summary as bullet points for this book {book_name}. Each bullet point should appear in a new line"
 
@@ -203,14 +204,14 @@ prompt = PromptTemplate(input_variables={'book_name'}, template=template)
 
 LLM_Chain = LLMChain(llm=llm, prompt=prompt)
 
-LLM_Chain.run("Rework")
+print(LLM_Chain.run("Rework"))
 
 output = LLM_Chain.run("Rework")
 
 import textwrap
 wrapped_text = textwrap.fill(output, width=100)
 output = wrapped_text +'\n\n'
-output.strip().split("*")
+print(output.strip().split("*"))
 
 from langchain.memory import ConversationBufferMemory
 
@@ -220,7 +221,7 @@ Custom_SYSTEM_PROMPT = """You are a helpful assistant, you always only answer fo
 
 SYSTEM_PROMPT=B_SYS + Custom_SYSTEM_PROMPT + E_SYS
 
-SYSTEM_PROMPT
+print(SYSTEM_PROMPT)
 
 template = B_INST + SYSTEM_PROMPT + instruction + E_INST
 
@@ -232,14 +233,14 @@ memory=ConversationBufferMemory(memory_key="chat_history")
 
 chain=LLMChain(llm=llm, prompt=prompt, memory=memory, verbose=True)
 
-chain.run(user_input="Hello")
+print(chain.run(user_input="Hello"))
 
-chain.run(user_input="How is the weather today in South India")
+print(chain.run(user_input="How is the weather today in South India"))
 
-chain.run(user_input="If today is Saturday What number day of the week is that")
+print(chain.run(user_input="If today is Saturday What number day of the week is that"))
 
-chain.run(user_input="Which day of the week is tomorrow")
+print(chain.run(user_input="Which day of the week is tomorrow"))
 
-chain.run(user_input="My name is Anantha Narayanan please remember")
+print(chain.run(user_input="My name is Anantha Narayanan please remember"))
 
-chain.run(user_input="Can you tell me the meaning of my name Anantha Narayanan")
+print(chain.run(user_input="Can you tell me the meaning of my name Anantha Narayanan"))

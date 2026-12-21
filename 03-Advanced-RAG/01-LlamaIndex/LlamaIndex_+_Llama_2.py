@@ -1,7 +1,11 @@
 """LlamaIndex_+_Llama_2
 
 Converted from the Jupyter notebook LlamaIndex_+_Llama_2.ipynb.
-Run it with: uv run python "LlamaIndex_+_Llama_2.py"
+Written for Google Colab: it needs a GPU or Colab-only helpers.
+Paste it into a Colab notebook and run the commented `pip install` lines first.
+
+Paths under /content/ are where Colab keeps uploaded files.
+Put your own files there, or change the paths to local ones.
 """
 
 # !pip install -q pypdf
@@ -18,7 +22,7 @@ from llama_index.prompts.prompts import SimpleInputPrompt
 
 documents = SimpleDirectoryReader("/content/Data").load_data()
 
-documents
+print(documents)
 
 system_prompt="""
 You are a Q&A assistant. Your goal is to answer questions as
@@ -61,11 +65,11 @@ service_context=ServiceContext.from_defaults(
     embed_model=embed_model
 )
 
-service_context
+print(service_context)
 
 index=VectorStoreIndex.from_documents(documents,service_context=service_context)
 
-index
+print(index)
 
 query_engine=index.as_query_engine()
 
@@ -75,12 +79,12 @@ print(response)
 
 from llama_index.response.pprint_utils import pprint_response
 
-pprint_response(response,show_source=True)
+print(pprint_response(response,show_source=True))
 
 response=query_engine.query("what is YOLO?")
 
 from llama_index.response.pprint_utils import pprint_response
 
-pprint_response(response,show_source=True)
+print(pprint_response(response,show_source=True))
 
 print(response)
