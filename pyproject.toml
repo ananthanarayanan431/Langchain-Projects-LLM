@@ -1,5 +1,5 @@
 [project]
-name = "langchain-projects-llm"
+name = "llm-engineering-course"
 version = "0.1.0"
 description = "A step-by-step learning path of LLM projects with LangChain, LlamaIndex, Gemini, agents, evaluation and fine-tuning"
 readme = "README.md"
@@ -85,7 +85,7 @@ eval = [
 ]
 # Fine-tuning (stage 07). Training needs an NVIDIA GPU; on Mac/CPU use Google Colab.
 finetune = [
-    "langchain-projects-llm[huggingface]",
+    "llm-engineering-course[huggingface]",
     "peft",
     "trl",
     "bitsandbytes; sys_platform == 'linux'",

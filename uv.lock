@@ -2622,194 +2622,6 @@ wheels = [
 ]
 
 [[package]]
-name = "langchain-projects-llm"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "chromadb" },
-    { name = "faiss-cpu" },
-    { name = "google-generativeai" },
-    { name = "gradio" },
-    { name = "langchain" },
-    { name = "langchain-community" },
-    { name = "langchain-core" },
-    { name = "langchain-experimental" },
-    { name = "langchain-google-genai" },
-    { name = "langchain-openai" },
-    { name = "langchain-text-splitters" },
-    { name = "llm-config" },
-    { name = "matplotlib" },
-    { name = "nltk" },
-    { name = "numpy" },
-    { name = "openai" },
-    { name = "pandas" },
-    { name = "pinecone" },
-    { name = "pypdf" },
-    { name = "pypdf2" },
-    { name = "python-dotenv" },
-    { name = "pytube" },
-    { name = "scikit-learn" },
-    { name = "scipy" },
-    { name = "seaborn" },
-    { name = "streamlit" },
-    { name = "streamlit-chat" },
-    { name = "tiktoken" },
-    { name = "unstructured" },
-    { name = "youtube-transcript-api" },
-    { name = "yt-dlp" },
-]
-
-[package.optional-dependencies]
-agents = [
-    { name = "llama-index-llms-anthropic" },
-    { name = "llama-index-llms-groq" },
-    { name = "llama-index-llms-openai" },
-    { name = "llama-index-packs-mixture-of-agents" },
-    { name = "nest-asyncio" },
-    { name = "pandasai" },
-    { name = "pandasai-openai" },
-]
-apps = [
-    { name = "fastapi" },
-    { name = "langchain-groq" },
-    { name = "llama-index-llms-groq" },
-    { name = "llama-index-llms-openai" },
-    { name = "mesop" },
-    { name = "plotly" },
-    { name = "replicate" },
-    { name = "uvicorn" },
-    { name = "yfinance" },
-]
-eval = [
-    { name = "deepeval" },
-    { name = "llama-index" },
-    { name = "llama-index-embeddings-openai" },
-    { name = "llama-index-llms-openai" },
-    { name = "ragas" },
-    { name = "sentry-sdk" },
-]
-finetune = [
-    { name = "accelerate" },
-    { name = "bitsandbytes", marker = "sys_platform == 'linux'" },
-    { name = "ctransformers" },
-    { name = "datasets" },
-    { name = "huggingface-hub" },
-    { name = "peft" },
-    { name = "sentence-transformers" },
-    { name = "torch" },
-    { name = "transformers" },
-    { name = "trl" },
-]
-huggingface = [
-    { name = "accelerate" },
-    { name = "ctransformers" },
-    { name = "datasets" },
-    { name = "huggingface-hub" },
-    { name = "sentence-transformers" },
-    { name = "torch" },
-    { name = "transformers" },
-]
-llamaindex = [
-    { name = "llama-index" },
-    { name = "llama-index-embeddings-google-genai" },
-    { name = "llama-index-embeddings-openai" },
-    { name = "llama-index-llms-google-genai" },
-    { name = "llama-index-llms-openai" },
-]
-whisper = [
-    { name = "openai-whisper" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "ipykernel" },
-    { name = "ipywidgets" },
-    { name = "jupyterlab" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "accelerate", marker = "extra == 'huggingface'" },
-    { name = "bitsandbytes", marker = "sys_platform == 'linux' and extra == 'finetune'" },
-    { name = "chromadb" },
-    { name = "ctransformers", marker = "extra == 'huggingface'" },
-    { name = "datasets", marker = "extra == 'huggingface'" },
-    { name = "deepeval", marker = "extra == 'eval'" },
-    { name = "faiss-cpu" },
-    { name = "fastapi", marker = "extra == 'apps'" },
-    { name = "google-generativeai" },
-    { name = "gradio" },
-    { name = "huggingface-hub", marker = "extra == 'huggingface'" },
-    { name = "langchain", specifier = ">=0.3,<0.4" },
-    { name = "langchain-community", specifier = ">=0.3,<0.4" },
-    { name = "langchain-core", specifier = ">=0.3,<0.4" },
-    { name = "langchain-experimental", specifier = ">=0.3,<0.4" },
-    { name = "langchain-google-genai", specifier = ">=2,<3" },
-    { name = "langchain-groq", marker = "extra == 'apps'", specifier = ">=0.2,<0.4" },
-    { name = "langchain-openai", specifier = ">=0.3,<0.4" },
-    { name = "langchain-projects-llm", extras = ["huggingface"], marker = "extra == 'finetune'" },
-    { name = "langchain-text-splitters", specifier = ">=0.3,<0.4" },
-    { name = "llama-index", marker = "extra == 'eval'" },
-    { name = "llama-index", marker = "extra == 'llamaindex'" },
-    { name = "llama-index-embeddings-google-genai", marker = "extra == 'llamaindex'" },
-    { name = "llama-index-embeddings-openai", marker = "extra == 'eval'" },
-    { name = "llama-index-embeddings-openai", marker = "extra == 'llamaindex'" },
-    { name = "llama-index-llms-anthropic", marker = "extra == 'agents'" },
-    { name = "llama-index-llms-google-genai", marker = "extra == 'llamaindex'" },
-    { name = "llama-index-llms-groq", marker = "extra == 'agents'" },
-    { name = "llama-index-llms-groq", marker = "extra == 'apps'" },
-    { name = "llama-index-llms-openai", marker = "extra == 'agents'" },
-    { name = "llama-index-llms-openai", marker = "extra == 'apps'" },
-    { name = "llama-index-llms-openai", marker = "extra == 'eval'" },
-    { name = "llama-index-llms-openai", marker = "extra == 'llamaindex'" },
-    { name = "llama-index-packs-mixture-of-agents", marker = "extra == 'agents'" },
-    { name = "llm-config", editable = "shared" },
-    { name = "matplotlib" },
-    { name = "mesop", marker = "extra == 'apps'" },
-    { name = "nest-asyncio", marker = "extra == 'agents'" },
-    { name = "nltk" },
-    { name = "numpy" },
-    { name = "openai", specifier = ">=1.40" },
-    { name = "openai-whisper", marker = "extra == 'whisper'" },
-    { name = "pandas", specifier = ">=2.2" },
-    { name = "pandasai", marker = "extra == 'agents'", specifier = ">=3" },
-    { name = "pandasai-openai", marker = "extra == 'agents'" },
-    { name = "peft", marker = "extra == 'finetune'" },
-    { name = "pinecone" },
-    { name = "plotly", marker = "extra == 'apps'" },
-    { name = "pypdf" },
-    { name = "pypdf2" },
-    { name = "python-dotenv" },
-    { name = "pytube" },
-    { name = "ragas", marker = "extra == 'eval'" },
-    { name = "replicate", marker = "extra == 'apps'" },
-    { name = "scikit-learn" },
-    { name = "scipy" },
-    { name = "seaborn" },
-    { name = "sentence-transformers", marker = "extra == 'huggingface'" },
-    { name = "sentry-sdk", marker = "extra == 'eval'", specifier = "<3" },
-    { name = "streamlit" },
-    { name = "streamlit-chat" },
-    { name = "tiktoken" },
-    { name = "torch", marker = "extra == 'huggingface'" },
-    { name = "transformers", marker = "extra == 'huggingface'" },
-    { name = "trl", marker = "extra == 'finetune'" },
-    { name = "unstructured" },
-    { name = "uvicorn", marker = "extra == 'apps'" },
-    { name = "yfinance", marker = "extra == 'apps'" },
-    { name = "youtube-transcript-api" },
-    { name = "yt-dlp" },
-]
-provides-extras = ["huggingface", "llamaindex", "agents", "eval", "finetune", "apps", "whisper"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "ipykernel" },
-    { name = "ipywidgets" },
-    { name = "jupyterlab" },
-]
-
-[[package]]
 name = "langchain-text-splitters"
 version = "0.3.11"
 source = { registry = "https://pypi.org/simple" }
@@ -3068,6 +2880,194 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "python-dotenv", specifier = ">=1.0" }]
+
+[[package]]
+name = "llm-engineering-course"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "chromadb" },
+    { name = "faiss-cpu" },
+    { name = "google-generativeai" },
+    { name = "gradio" },
+    { name = "langchain" },
+    { name = "langchain-community" },
+    { name = "langchain-core" },
+    { name = "langchain-experimental" },
+    { name = "langchain-google-genai" },
+    { name = "langchain-openai" },
+    { name = "langchain-text-splitters" },
+    { name = "llm-config" },
+    { name = "matplotlib" },
+    { name = "nltk" },
+    { name = "numpy" },
+    { name = "openai" },
+    { name = "pandas" },
+    { name = "pinecone" },
+    { name = "pypdf" },
+    { name = "pypdf2" },
+    { name = "python-dotenv" },
+    { name = "pytube" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
+    { name = "seaborn" },
+    { name = "streamlit" },
+    { name = "streamlit-chat" },
+    { name = "tiktoken" },
+    { name = "unstructured" },
+    { name = "youtube-transcript-api" },
+    { name = "yt-dlp" },
+]
+
+[package.optional-dependencies]
+agents = [
+    { name = "llama-index-llms-anthropic" },
+    { name = "llama-index-llms-groq" },
+    { name = "llama-index-llms-openai" },
+    { name = "llama-index-packs-mixture-of-agents" },
+    { name = "nest-asyncio" },
+    { name = "pandasai" },
+    { name = "pandasai-openai" },
+]
+apps = [
+    { name = "fastapi" },
+    { name = "langchain-groq" },
+    { name = "llama-index-llms-groq" },
+    { name = "llama-index-llms-openai" },
+    { name = "mesop" },
+    { name = "plotly" },
+    { name = "replicate" },
+    { name = "uvicorn" },
+    { name = "yfinance" },
+]
+eval = [
+    { name = "deepeval" },
+    { name = "llama-index" },
+    { name = "llama-index-embeddings-openai" },
+    { name = "llama-index-llms-openai" },
+    { name = "ragas" },
+    { name = "sentry-sdk" },
+]
+finetune = [
+    { name = "accelerate" },
+    { name = "bitsandbytes", marker = "sys_platform == 'linux'" },
+    { name = "ctransformers" },
+    { name = "datasets" },
+    { name = "huggingface-hub" },
+    { name = "peft" },
+    { name = "sentence-transformers" },
+    { name = "torch" },
+    { name = "transformers" },
+    { name = "trl" },
+]
+huggingface = [
+    { name = "accelerate" },
+    { name = "ctransformers" },
+    { name = "datasets" },
+    { name = "huggingface-hub" },
+    { name = "sentence-transformers" },
+    { name = "torch" },
+    { name = "transformers" },
+]
+llamaindex = [
+    { name = "llama-index" },
+    { name = "llama-index-embeddings-google-genai" },
+    { name = "llama-index-embeddings-openai" },
+    { name = "llama-index-llms-google-genai" },
+    { name = "llama-index-llms-openai" },
+]
+whisper = [
+    { name = "openai-whisper" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "ipykernel" },
+    { name = "ipywidgets" },
+    { name = "jupyterlab" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "accelerate", marker = "extra == 'huggingface'" },
+    { name = "bitsandbytes", marker = "sys_platform == 'linux' and extra == 'finetune'" },
+    { name = "chromadb" },
+    { name = "ctransformers", marker = "extra == 'huggingface'" },
+    { name = "datasets", marker = "extra == 'huggingface'" },
+    { name = "deepeval", marker = "extra == 'eval'" },
+    { name = "faiss-cpu" },
+    { name = "fastapi", marker = "extra == 'apps'" },
+    { name = "google-generativeai" },
+    { name = "gradio" },
+    { name = "huggingface-hub", marker = "extra == 'huggingface'" },
+    { name = "langchain", specifier = ">=0.3,<0.4" },
+    { name = "langchain-community", specifier = ">=0.3,<0.4" },
+    { name = "langchain-core", specifier = ">=0.3,<0.4" },
+    { name = "langchain-experimental", specifier = ">=0.3,<0.4" },
+    { name = "langchain-google-genai", specifier = ">=2,<3" },
+    { name = "langchain-groq", marker = "extra == 'apps'", specifier = ">=0.2,<0.4" },
+    { name = "langchain-openai", specifier = ">=0.3,<0.4" },
+    { name = "langchain-text-splitters", specifier = ">=0.3,<0.4" },
+    { name = "llama-index", marker = "extra == 'eval'" },
+    { name = "llama-index", marker = "extra == 'llamaindex'" },
+    { name = "llama-index-embeddings-google-genai", marker = "extra == 'llamaindex'" },
+    { name = "llama-index-embeddings-openai", marker = "extra == 'eval'" },
+    { name = "llama-index-embeddings-openai", marker = "extra == 'llamaindex'" },
+    { name = "llama-index-llms-anthropic", marker = "extra == 'agents'" },
+    { name = "llama-index-llms-google-genai", marker = "extra == 'llamaindex'" },
+    { name = "llama-index-llms-groq", marker = "extra == 'agents'" },
+    { name = "llama-index-llms-groq", marker = "extra == 'apps'" },
+    { name = "llama-index-llms-openai", marker = "extra == 'agents'" },
+    { name = "llama-index-llms-openai", marker = "extra == 'apps'" },
+    { name = "llama-index-llms-openai", marker = "extra == 'eval'" },
+    { name = "llama-index-llms-openai", marker = "extra == 'llamaindex'" },
+    { name = "llama-index-packs-mixture-of-agents", marker = "extra == 'agents'" },
+    { name = "llm-config", editable = "shared" },
+    { name = "llm-engineering-course", extras = ["huggingface"], marker = "extra == 'finetune'" },
+    { name = "matplotlib" },
+    { name = "mesop", marker = "extra == 'apps'" },
+    { name = "nest-asyncio", marker = "extra == 'agents'" },
+    { name = "nltk" },
+    { name = "numpy" },
+    { name = "openai", specifier = ">=1.40" },
+    { name = "openai-whisper", marker = "extra == 'whisper'" },
+    { name = "pandas", specifier = ">=2.2" },
+    { name = "pandasai", marker = "extra == 'agents'", specifier = ">=3" },
+    { name = "pandasai-openai", marker = "extra == 'agents'" },
+    { name = "peft", marker = "extra == 'finetune'" },
+    { name = "pinecone" },
+    { name = "plotly", marker = "extra == 'apps'" },
+    { name = "pypdf" },
+    { name = "pypdf2" },
+    { name = "python-dotenv" },
+    { name = "pytube" },
+    { name = "ragas", marker = "extra == 'eval'" },
+    { name = "replicate", marker = "extra == 'apps'" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
+    { name = "seaborn" },
+    { name = "sentence-transformers", marker = "extra == 'huggingface'" },
+    { name = "sentry-sdk", marker = "extra == 'eval'", specifier = "<3" },
+    { name = "streamlit" },
+    { name = "streamlit-chat" },
+    { name = "tiktoken" },
+    { name = "torch", marker = "extra == 'huggingface'" },
+    { name = "transformers", marker = "extra == 'huggingface'" },
+    { name = "trl", marker = "extra == 'finetune'" },
+    { name = "unstructured" },
+    { name = "uvicorn", marker = "extra == 'apps'" },
+    { name = "yfinance", marker = "extra == 'apps'" },
+    { name = "youtube-transcript-api" },
+    { name = "yt-dlp" },
+]
+provides-extras = ["huggingface", "llamaindex", "agents", "eval", "finetune", "apps", "whisper"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "ipykernel" },
+    { name = "ipywidgets" },
+    { name = "jupyterlab" },
+]
 
 [[package]]
 name = "llvmlite"

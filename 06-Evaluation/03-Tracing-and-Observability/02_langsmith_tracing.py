@@ -3,7 +3,7 @@
 LangChain sends traces to LangSmith automatically when these are set (repo-root .env):
     LANGSMITH_TRACING=true
     LANGSMITH_API_KEY=lsv2_...        (free tier: https://smith.langchain.com)
-    LANGSMITH_PROJECT=langchain-projects-llm
+    LANGSMITH_PROJECT=llm-engineering-course
 No code changes are needed. This script also shows how to make traces *searchable*
 with run names, tags and metadata, and how to trace plain Python with @traceable.
 
