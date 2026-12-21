@@ -4,7 +4,7 @@ Images are just another content block in the message. Send local files as base64
 or public images by URL (the provider downloads them). Images cost tokens too:
 roughly 500-1500 for a typical photo, depending on size and provider.
 
-Vision-capable defaults: gpt-5-mini, Claude, Gemini all accept images.
+Vision-capable defaults: gpt-6-luna, Claude, Gemini all accept images.
 For local models use a vision model, e.g. LLM_MODEL=ollama:gemma3 (`ollama pull gemma3`).
 
 Run:  uv run 01_describe_an_image.py

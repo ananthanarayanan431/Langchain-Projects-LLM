@@ -43,8 +43,6 @@ uv run section1.py                    # plain Python scripts
 
 cd 02-RAG-Applications/01-Chat-with-PDF-and-Summarize
 uv run streamlit run app.py           # Streamlit apps
-
-uv run jupyter lab                    # notebooks (run from the repo root)
 ```
 
 ### Two kinds of project
@@ -54,7 +52,7 @@ uv run jupyter lab                    # notebooks (run from the repo root)
 | **root** | Original projects (LangChain 0.3). They share the root environment. | `uv sync` once at the repo root, then `uv run …` inside the folder |
 | **own** | New projects (LangChain 1.x / LangGraph). Each has its own `pyproject.toml` and offline tests. | `cd` into the folder, then `uv run 01_*.py` (uv installs automatically) and `uv run pytest` |
 
-**Pick any model provider.** The "own" projects read `LLM_MODEL` from `.env`, for example `openai:gpt-5-mini` (default), `anthropic:claude-sonnet-4-5`, `google_genai:gemini-2.5-flash`, or `ollama:llama3.2`, which is free and runs locally (see [04-Model-Providers/04](04-Model-Providers/04-Local-Models-with-Ollama)).
+**Pick any model provider.** The "own" projects read `LLM_MODEL` from `.env`, for example `openai:gpt-6-luna` (default), `anthropic:claude-sonnet-5-5`, `google_genai:gemini-3.8-flash`, or `ollama:llama3.2`, which is free and runs locally (see [04-Model-Providers/04](04-Model-Providers/04-Local-Models-with-Ollama)).
 
 ### Extra packages per stage (root environment)
 
@@ -69,6 +67,7 @@ uv run jupyter lab                    # notebooks (run from the repo root)
 | `huggingface` | `uv sync --extra huggingface` | Local Hugging Face models (PyTorch, Transformers, sentence-transformers). Large download. |
 | `finetune` | `uv sync --extra finetune` | 07 · Fine-tuning (PEFT, TRL). Training needs an NVIDIA GPU. |
 | `whisper` | `uv sync --extra whisper` | Whisper transcription (needs `ffmpeg` installed) |
+| `deeplake` | `uv sync --extra deeplake` | 01/02 · Deep Lake vector store examples (`vector_embeddings_lang/04_deeplake_retrieval_qa.py`, `langchain101/03_deeplake_retrieval_agent.py`, `youtube_langchain/04_question_answering_with_deeplake.py`) |
 | all of them | `uv sync --all-extras` | Everything |
 
 Combine extras like this: `uv sync --extra agents --extra eval`.
@@ -76,8 +75,8 @@ Combine extras like this: `uv sync --extra agents --extra eval`.
 ### Notes
 
 - **CrewAI Trip Planner** has its own environment because it pins an early CrewAI release: `cd 05-Agents/04-CrewAI-Trip-Planner && uv run main.py`.
-- **GPU notebooks** (Llama 2, Mistral and Gemma fine-tuning; Llama 2 and Mistral inference) were written for Google Colab with a GPU. Open them in Colab: each notebook's first cells install what it needs.
-- Some early notebooks pin old library versions in their `!pip install` cells (for example `langchain==0.0.208`). They still run in Colab as written.
+- **Former notebooks:** every Jupyter notebook is now a plain `.py` script with the same name. Markdown cells became comments, and `!pip install` lines became comments at the point where they were needed. Outputs were dropped.
+- **GPU scripts** (Llama 2, Mistral and Gemma fine-tuning; Llama 2 and Mistral inference) were written for Google Colab with a GPU. Run them on a GPU machine or paste them into Colab cells, and install what the commented `pip install` lines list. Some early scripts list old library versions there (for example `langchain==0.0.208`).
 
 ---
 

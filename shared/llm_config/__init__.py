@@ -50,9 +50,9 @@ ACTIVELOOP_ORG = _get("ACTIVELOOP_ORG")
 EMBEDDING_MODEL_NAME = _get("EMBEDDING_MODEL_NAME") or "sentence-transformers/all-MiniLM-L6-v2"
 
 # --- Model selection for the modern (LangChain 1.x) projects ---
-# Format is "provider:model", e.g. "openai:gpt-5-mini", "anthropic:claude-sonnet-4-5",
-# "google_genai:gemini-2.5-flash" or "ollama:llama3.2" (free, runs locally).
-DEFAULT_CHAT_MODEL = "openai:gpt-5-mini"
+# Format is "provider:model", e.g. "openai:gpt-6-luna", "anthropic:claude-sonnet-5-5",
+# "google_genai:gemini-3.8-flash", "groq:openai/gpt-oss-120b" or "ollama:llama3.2" (free, runs locally).
+DEFAULT_CHAT_MODEL = "openai:gpt-6-luna"
 DEFAULT_EMBEDDING_MODEL = "openai:text-embedding-3-small"
 LLM_MODEL = _get("LLM_MODEL") or DEFAULT_CHAT_MODEL
 EMBEDDING_MODEL = _get("EMBEDDING_MODEL") or DEFAULT_EMBEDDING_MODEL

@@ -22,14 +22,14 @@ question = {'bla':'test','x':'hi'}
 get_bla = itemgetter('bla')
 # print(get_bla(question))
 
-llm = ChatOpenAI()
+llm = ChatOpenAI(model="gpt-6-luna")
 
 vectorstore = Chroma.from_texts(["Cats are typically 9.1 kg in weight.",
                                  "Cats have retractable claws.",
                                  "A group of cats is called a clowder.",
                                  "Cats can rotate their ears 180 degrees.",
                                  "The world's oldest cat lived to be 38 years old."],
-                                embedding=OpenAIEmbeddings())
+                                embedding=OpenAIEmbeddings(model="text-embedding-3-small"))
 retriever = vectorstore.as_retriever()
 
 template = """

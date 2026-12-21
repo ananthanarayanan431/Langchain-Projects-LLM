@@ -39,7 +39,7 @@ uv run 05_human_in_the_loop_middleware.py   # approve / edit / reject an email (
 uv run 06_custom_middleware.py              # your own logging, tool guard, dynamic prompt
 uv run pytest                               # offline tests, no API key needed
 ```
-The model comes from `LLM_MODEL` in the repo-root `.env` (default `openai:gpt-5-mini`). For free local runs use `ollama:llama3.2`, or any model that supports tool calling.
+The model comes from `LLM_MODEL` in the repo-root `.env` (default `openai:gpt-6-luna`). For free local runs use `ollama:llama3.2`, or any model that supports tool calling.
 
 ## Files
 | File | What it shows |

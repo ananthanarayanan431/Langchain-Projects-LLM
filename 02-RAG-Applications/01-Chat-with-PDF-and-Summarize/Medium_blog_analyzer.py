@@ -6,7 +6,7 @@ from langchain.text_splitter import CharacterTextSplitter
 from langchain.document_loaders import PyPDFLoader
 from langchain.vectorstores import Pinecone
 import pinecone
-from langchain.llms import OpenAI
+from langchain_openai import ChatOpenAI
 
 import os
 from third_party.constant import kamalesh_oepnai
@@ -33,7 +33,7 @@ text_splitter = CharacterTextSplitter(
 texts = text_splitter.split_documents(document)
 # print(len(texts))
 
-embedding = OpenAIEmbeddings()
+embedding = OpenAIEmbeddings(model="text-embedding-3-small")
 docsearch = Pinecone.from_documents(
     texts,
     embedding=embedding,
@@ -41,7 +41,7 @@ docsearch = Pinecone.from_documents(
 )
 
 qa = RetrievalQA.from_chain_type(
-    llm = OpenAI(),
+    llm = ChatOpenAI(model="gpt-6-luna"),
     chain_type="stuff",
     retriever=docsearch.as_retriever()
 )

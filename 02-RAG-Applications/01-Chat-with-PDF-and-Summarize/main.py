@@ -10,7 +10,7 @@ from langchain.embeddings.openai import OpenAIEmbeddings
 from langchain.text_splitter import CharacterTextSplitter
 from langchain.vectorstores import ElasticVectorSearch,pinecone,weaviate,FAISS
 from langchain.chains.question_answering import load_qa_chain
-from langchain.llms import OpenAI
+from langchain_openai import ChatOpenAI
 
 reader = PdfReader("Fine-Tune Your Own Llama 2 Model in a Colab Notebook _ Towards Data Science.pdf")
 
@@ -34,12 +34,12 @@ texts = textspiltter.split_text(raw_text)
 
 # print(len(texts))
 
-embeddings = OpenAIEmbeddings()
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 docsearch = FAISS.from_texts(texts,embeddings)
 
 
-chain = load_qa_chain(llm=OpenAI(),chain_type="stuff")
+chain = load_qa_chain(llm=ChatOpenAI(model="gpt-6-luna"),chain_type="stuff")
 
 query = "Who are the authors of this article?"
 doc = docsearch.similarity_search(query)

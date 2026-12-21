@@ -14,7 +14,7 @@ from langchain.schema.output_parser import StrOutputParser
 from operator import itemgetter
 
 
-llm = ChatOpenAI()
+llm = ChatOpenAI(model="gpt-6-luna")
 
 vectorstore = Chroma.from_texts(
     [
@@ -24,7 +24,7 @@ vectorstore = Chroma.from_texts(
         "Cats can rotate their ears 180 degrees.",
         "The world's oldest cat lived to be 38 years old."
     ],
-    embedding = OpenAIEmbeddings()
+    embedding = OpenAIEmbeddings(model="text-embedding-3-small")
 )
 
 retriever = vectorstore.as_retriever()

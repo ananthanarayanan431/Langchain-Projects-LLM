@@ -14,15 +14,19 @@ os.environ['OPENAI_API_KEY'] = openai
 class TravelAgents:
     def __init__(self):
         self.OpenAIGPT35 = ChatOpenAI(
-            model_name="gpt-3.5-turbo",
+            model_name="gpt-6-luna",
             temperature=0.7,
+            # gpt-6 models accept temperature only with reasoning off; this old
+            # langchain-openai has no reasoning_effort field, so pass it through.
+            model_kwargs={"reasoning_effort": "none"},
         )
         self.OpenAIGPT4 = ChatOpenAI(
-            model_name="gpt-4",
+            model_name="gpt-6.2-sol",
             temperature=0.7,
+            model_kwargs={"reasoning_effort": "none"},
         )
         self.GeminiGoogle = ChatGoogleGenerativeAI(
-            model="gemini-2.5-flash",
+            model="gemini-3.8-flash",
             temperature=0.7,
         )
 

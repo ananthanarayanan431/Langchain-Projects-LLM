@@ -9,7 +9,7 @@ from PyPDF2 import PdfReader
 
 os.environ['OPENAI_API_KEY']= openai_key
 
-from langchain.llms import OpenAI
+from langchain_openai import ChatOpenAI
 from langchain.vectorstores import FAISS
 from langchain.chains.question_answering import load_qa_chain
 from langchain.callbacks import get_openai_callback
@@ -56,7 +56,7 @@ def main():
                 vectorstore = pickle.load(f)
             st.write("Embedding Loaded from Disk")
         else:
-            embeddings = OpenAIEmbeddings()
+            embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
             vectorstore = FAISS.from_texts(chunk,embeddings)
             with open(f"{store_name}.pkl","wb") as f:
                 pickle.dump(vectorstore,f)
@@ -65,7 +65,7 @@ def main():
         query = st.text_input("Ask a Question in the PDF")
         if query:
             docs = vectorstore.similarity_search(query=query)
-            chain = load_qa_chain(llm=OpenAI(),chain_type="stuff")
+            chain = load_qa_chain(llm=ChatOpenAI(model="gpt-6-luna"),chain_type="stuff")
 
             with get_openai_callback() as cb:
                 response = chain.run(input_documents=docs,question=query)

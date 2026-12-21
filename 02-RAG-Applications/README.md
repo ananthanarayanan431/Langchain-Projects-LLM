@@ -11,14 +11,14 @@ Retrieval-Augmented Generation (RAG) lets a model answer from *your* documents: 
 ## Projects, in order
 | # | Project | You'll learn |
 |---|---------|--------------|
-| 01 | [Chat with PDF & Summarize](01-Chat-with-PDF-and-Summarize) | Start with `Langchain101.ipynb` → `main.py` → `app.py` (Streamlit); summarization; Hugging Face, Pinecone and CSV-agent variants |
+| 01 | [Chat with PDF & Summarize](01-Chat-with-PDF-and-Summarize) | Start with [`langchain101/`](01-Chat-with-PDF-and-Summarize/langchain101) (five short parts) → `main.py` → `app.py` (Streamlit); summarization; Hugging Face, Pinecone and CSV-agent variants |
 | 02 | [Chat with Website](02-Chat-with-Website) | Website Q&A with FAISS vs Chroma |
 | 03 | [Chatbots](03-Chatbots) | URL chatbot, chat memory, a Llama 2 chatbot via Replicate |
 | 04 | [YouTube Summarizer](04-YouTube-Summarizer) | Transcript summarization with Streamlit |
-| 05 | [YouTube Q&A App](05-YouTube-QA-App) | Q&A over a video with LCEL |
+| 05 | [YouTube Q&A App](05-YouTube-QA-App) | Whisper transcript → summary, then Q&A over the video with LCEL ([`youtube_langchain/`](05-YouTube-QA-App/youtube_langchain)) |
 | 06 | [LangChain Documentation Helper](06-LangChain-Documentation-Helper) | A full RAG app: ingestion → Pinecone → backend chain → chat UI |
 
-All projects here use the **root** environment: run `uv sync` at the repo root, then `uv run <script>` (or `uv run streamlit run app.py`) inside the folder. Notebooks: `uv run jupyter lab`, or open them in Colab.
+All projects here use the **root** environment: run `uv sync` at the repo root, then `uv run <script>` (or `uv run streamlit run app.py`) inside the folder.
 
 ## Ready to move on when you can…
 - [ ] explain why we chunk documents and how chunk size and overlap trade off

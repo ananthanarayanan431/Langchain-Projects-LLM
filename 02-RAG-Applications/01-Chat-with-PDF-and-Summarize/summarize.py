@@ -4,7 +4,7 @@ from constant import openai_key
 
 os.environ['OPENAI_API_KEY']= openai_key
 
-from langchain.llms import OpenAI
+from langchain_openai import ChatOpenAI
 from langchain.callbacks import get_openai_callback
 from langchain.prompts import PromptTemplate
 from langchain.chains.summarize import load_summarize_chain
@@ -25,7 +25,7 @@ texts = text_splitter.split_documents(doc)
 
 # print(len(texts))
 
-llm = OpenAI(temperature=0.5)
+llm = ChatOpenAI(model="gpt-6-luna", temperature=0.5, reasoning_effort="none")
 
 chain = load_summarize_chain(
     llm=llm,

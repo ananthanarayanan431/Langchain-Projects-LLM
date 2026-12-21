@@ -27,7 +27,7 @@ uv run 01_tool_calling_basics.py        # one round trip, prints the tool schema
 uv run 02_agent_loop_from_scratch.py    # multi-step loop: weather + maths + conversion
 uv run pytest                           # offline tests, no API key needed
 ```
-The model comes from `LLM_MODEL` in the repo-root `.env` (default `openai:gpt-5-mini`). Set it to `anthropic:claude-sonnet-4-5`, `google_genai:gemini-2.5-flash` or `ollama:llama3.2` to switch provider, with no code changes.
+The model comes from `LLM_MODEL` in the repo-root `.env` (default `openai:gpt-6-luna`). Set it to `anthropic:claude-sonnet-5-5`, `google_genai:gemini-3.8-flash` or `ollama:llama3.2` to switch provider, with no code changes.
 
 ## Files
 | File | What it shows |

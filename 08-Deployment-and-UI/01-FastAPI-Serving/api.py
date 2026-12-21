@@ -13,7 +13,7 @@ from langchain.prompts import PromptTemplate
 from langchain.vectorstores.faiss import FAISS
 from langchain.chains import RetrievalQA
 
-embeddings = OpenAIEmbeddings()
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")  # build the "index" folder with this same model
 app = FastAPI()
 
 template = """
@@ -49,7 +49,7 @@ prompt = PromptTemplate(
 )
 
 chain_type_kwargs = {'prompt':prompt}
-llm = ChatOpenAI()
+llm = ChatOpenAI(model="gpt-6-luna")
 
 vectorstore = FAISS.load_local("index",embeddings)
 retriever = vectorstore.as_retriever()

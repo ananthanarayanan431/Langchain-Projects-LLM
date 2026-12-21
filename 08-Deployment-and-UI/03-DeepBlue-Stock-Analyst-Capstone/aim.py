@@ -123,14 +123,15 @@ def chat_with_pdf():
     storage_path = "./vectorstore"
     documents_path = "./document"
 
-    llm = Groq(model="llama-3.3-70b-versatile", api_key=constant.GROQ_API_KEY)
+    llm = Groq(model="openai/gpt-oss-120b", api_key=constant.GROQ_API_KEY)
     Settings.llm = llm  # ServiceContext was removed in LlamaIndex 0.11; Settings replaces it
+    # Set for both building and loading, so queries use the same embedding model as the index.
+    Settings.embed_model = OpenAIEmbedding(model="text-embedding-3-small")
 
     @st.cache_resource(show_spinner=False)
     def initialize():
         if not os.path.exists(storage_path):
             documents = SimpleDirectoryReader(documents_path).load_data()
-            Settings.embed_model = OpenAIEmbedding()
             index = VectorStoreIndex.from_documents(documents)
             index.storage_context.persist(persist_dir=storage_path)
         else:
@@ -250,7 +251,7 @@ def data_visualization():
 def Talk_your_home_page():
     # company=st.sidebar.text_input("Enter Company Name: ")
     if 'vector' not in st.session_state:
-        st.session_state['embeddings'] = OpenAIEmbeddings()
+        st.session_state['embeddings'] = OpenAIEmbeddings(model="text-embedding-3-small")
         st.session_state['loader'] = WebBaseLoader(LinkReturn('Mastek'))
         st.session_state['docs'] = st.session_state['loader'].load()
         st.session_state['text_splitter'] = RecursiveCharacterTextSplitter(
@@ -261,7 +262,7 @@ def Talk_your_home_page():
         st.session_state.vector = FAISS.from_documents(st.session_state.documents, st.session_state.embeddings)
 
     st.title("Company Home page ")
-    llm = ChatGroq(groq_api_key=constant.GROQ_API_KEY,model_name="llama-3.3-70b-versatile")
+    llm = ChatGroq(groq_api_key=constant.GROQ_API_KEY,model_name="openai/gpt-oss-120b")
 
     prompt = ChatPromptTemplate.from_template("""
     Answer the Following question based only on the provided context.

@@ -53,7 +53,7 @@ print(len(docs))
 
 from langchain.embeddings import OpenAIEmbeddings
 
-embeddings = OpenAIEmbeddings(model="text-embedding-ada-002")
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 from langchain.vectorstores import DeepLake
 
@@ -71,10 +71,10 @@ print("Successfully")
 retriever = db.as_retriever()
 
 from langchain.chains import RetrievalQA
-from langchain.llms import OpenAI
+from langchain_openai import ChatOpenAI
 
 qa_chain = RetrievalQA.from_chain_type(
-	llm=OpenAI(model="gpt-3.5-turbo-instruct"),
+	llm=ChatOpenAI(model="gpt-6-luna"),
 	chain_type="stuff",
 	retriever=retriever
 )
@@ -88,7 +88,7 @@ print("\n\n New Output \n\n")
 from langchain.retrievers import ContextualCompressionRetriever
 from langchain.retrievers.document_compressors import LLMChainExtractor
 
-llm = OpenAI(model="gpt-3.5-turbo-instruct", temperature=0)
+llm = ChatOpenAI(model="gpt-6-luna", temperature=0, reasoning_effort="none")
 
 compressor = LLMChainExtractor.from_llm(llm)
 compression_retriever = ContextualCompressionRetriever(

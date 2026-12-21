@@ -9,7 +9,7 @@ import google.generativeai as genai
 
 genai.configure(api_key=Gemini_API)
 
-model=genai.GenerativeModel("gemini-2.5-flash")
+model=genai.GenerativeModel("gemini-3.8-flash")
 
 chat = model.start_chat(history=[])
 

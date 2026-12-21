@@ -13,7 +13,7 @@ from langchain_community.document_loaders import UnstructuredURLLoader
 from langchain.text_splitter import CharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_openai.embeddings import OpenAIEmbeddings
-from langchain_openai.llms import OpenAI
+from langchain_openai.chat_models import ChatOpenAI
 from langchain.chains import RetrievalQAWithSourcesChain
 from langchain.chains.question_answering import load_qa_chain
 import threading
@@ -38,7 +38,7 @@ docs = text_splitter.split_documents(data)
 
 # print(docs)
 
-embeddings = OpenAIEmbeddings()
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 vectorstore_openai = FAISS.from_documents(docs, embeddings)
 
@@ -48,7 +48,7 @@ with open('faiss_store.pkl','wb') as f:
 with open('faiss_store.pkl','rb') as f:
     vectorstore = pickle.load(f)
 
-llm = OpenAI(temperature=0, model_name="gpt-3.5-turbo-instruct")
+llm = ChatOpenAI(temperature=0, model_name="gpt-6-luna", reasoning_effort="none")
 
 chain = RetrievalQAWithSourcesChain.from_llm(
     llm=llm, retriever=vectorstore_openai.as_retriever()

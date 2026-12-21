@@ -47,7 +47,7 @@ uv run make_samples.py                               # optional: regenerate samp
 | `tests/` | Offline tests, including checks that OpenAI and Anthropic receive the right request format |
 
 ## Audio
-- **Speech-to-text:** see the Whisper example in [01-Foundations/03 · youtube_langchain.ipynb](../../01-Foundations/03-LangChain-Core-Concepts/youtube_langchain.ipynb). Install it with `uv sync --extra whisper` at the repo root.
+- **Speech-to-text:** see the Whisper example in [01-Foundations/03 · youtube_langchain/01_transcribe_one_video.py](../../01-Foundations/03-LangChain-Core-Concepts/youtube_langchain/01_transcribe_one_video.py). Install it with `uv sync --extra whisper` at the repo root.
 - **Audio straight into the model:** Gemini (and OpenAI audio models) accept an `{"type": "audio", "base64": ..., "mime_type": "audio/wav"}` block, in the same format as images.
 
 ## Exercises

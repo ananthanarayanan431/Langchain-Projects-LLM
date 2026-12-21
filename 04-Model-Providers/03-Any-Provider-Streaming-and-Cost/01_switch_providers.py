@@ -9,7 +9,7 @@ This script sends one prompt to every provider you have a key for and compares
 answer, latency, tokens and (example) cost.
 
 Run:  uv run 01_switch_providers.py
-      uv run 01_switch_providers.py anthropic:claude-haiku-4-5 ollama:llama3.2
+      uv run 01_switch_providers.py anthropic:claude-haiku-5-5 ollama:llama3.2
 """
 
 import os
@@ -21,9 +21,9 @@ from pricing import cost_usd
 
 # Which env var each provider needs. Ollama needs no key, just the local server.
 CANDIDATES = {
-    "openai:gpt-5-mini": "OPENAI_API_KEY",
-    "anthropic:claude-haiku-4-5": "ANTHROPIC_API_KEY",
-    "google_genai:gemini-2.5-flash": "GOOGLE_API_KEY",
+    "openai:gpt-6-luna": "OPENAI_API_KEY",
+    "anthropic:claude-haiku-5-5": "ANTHROPIC_API_KEY",
+    "google_genai:gemini-3.8-flash": "GOOGLE_API_KEY",
 }
 
 PROMPT = "In two sentences, explain what a vector database is to a new engineer."
