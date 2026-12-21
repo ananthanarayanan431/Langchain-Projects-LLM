@@ -2,6 +2,7 @@
 #loading environment variable
 from dotenv import load_dotenv
 load_dotenv()
+import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 
 import streamlit as st 
 import os 
@@ -14,7 +15,7 @@ genai.configure(api_key=os.getenv('GOOGLE_API_KEY'))
 # print(genai)
 #function and provides queries as response
 def get_gemini_response(question,prompt):
-    model=genai.GenerativeModel('gemini-pro')
+    model=genai.GenerativeModel('gemini-2.5-flash')
     response=model.generate_content([prompt[0],question])
     return response.text
 

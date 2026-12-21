@@ -13,14 +13,13 @@ from third_party.constant import kamalesh_oepnai
 
 os.environ['OPENAI_API_KEY'] = kamalesh_oepnai
 
-PINECONE_API_KEY = os.environ.get('PINECONE_API_KEY',"814b0486-9f63-4cc8-aea6-abaefa4b0d7b")
+PINECONE_API_KEY = os.environ.get('PINECONE_API_KEY',"")
 PINECONE_API_ENV = os.environ.get("PINECONE_API_ENV","gcp-starter")
 
 
-pinecone.init(
-    api_key=PINECONE_API_KEY,
-    environment=PINECONE_API_ENV
-)
+# Pinecone v3+ client (the old pinecone.init(...) API was removed)
+pc = pinecone.Pinecone(api_key=PINECONE_API_KEY)
+os.environ['PINECONE_API_KEY'] = PINECONE_API_KEY
 
 index_name="anantha"
 

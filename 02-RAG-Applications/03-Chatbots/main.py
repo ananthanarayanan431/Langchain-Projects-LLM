@@ -18,7 +18,8 @@ from dotenv import load_dotenv
 import pinecone
 
 load_dotenv()
-PINECONE_API_KEY=os.environ.get('PINECONE_API_KEY','814b0486-9f63-4cc8-aea6-abaefa4b0d7b')
+import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
+PINECONE_API_KEY=os.environ.get('PINECONE_API_KEY','')
 PINECONE_API_ENV=os.environ.get('PINECONE_API_ENV', 'gcp-starter')
 
 def load_pdf_file(data):
@@ -57,8 +58,9 @@ print("Length", len(query_result))
 
 
 #Initializing the Pinecone
-pinecone.init(api_key=PINECONE_API_KEY,
-              environment=PINECONE_API_ENV)
+# Pinecone v3+ client (the old pinecone.init(...) API was removed)
+pc = pinecone.Pinecone(api_key=PINECONE_API_KEY)
+os.environ['PINECONE_API_KEY'] = PINECONE_API_KEY
 
 index_name="anantha"
 

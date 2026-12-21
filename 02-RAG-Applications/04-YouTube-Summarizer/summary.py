@@ -6,6 +6,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from dotenv import load_dotenv
 load_dotenv()
+import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 
 llm = ChatOpenAI(model="gpt-4o-mini")
 

@@ -11,7 +11,7 @@ from langchain.llms import OpenAI
 from langchain import FewShotPromptTemplate
 
 llm = OpenAI(
-    model_name="text-davinci-003",
+    model_name="gpt-3.5-turbo-instruct",
     temperature=0
 )
 

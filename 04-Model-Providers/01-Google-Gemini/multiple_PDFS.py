@@ -33,7 +33,7 @@ def get_text_chunks(text):
     return chunks
 
 def get_vector_store(text_chunks):
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     vector_store = FAISS.from_texts(text_chunks,embeddings)
     vector_store.save_local("Faiss_Index")
     return vector_store
@@ -48,7 +48,7 @@ def get_conversational_chain():
     Answer
     """
 
-    model = ChatGoogleGenerativeAI(model="gemini-pro",temperature=0.3)
+    model = ChatGoogleGenerativeAI(model="gemini-2.5-flash",temperature=0.3)
 
     prompt = PromptTemplate(
         template=prompt_template,
@@ -59,7 +59,7 @@ def get_conversational_chain():
     return chain
 
 def user_input(user_question):
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
     new_db = FAISS.load_local("Faiss_Index",embeddings)
     docs = new_db.similarity_search(user_question)

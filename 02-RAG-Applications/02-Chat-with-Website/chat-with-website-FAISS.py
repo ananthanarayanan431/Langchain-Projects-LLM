@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 
 load_dotenv()
+import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 
 
 import os
@@ -47,7 +48,7 @@ with open('faiss_store.pkl','wb') as f:
 with open('faiss_store.pkl','rb') as f:
     vectorstore = pickle.load(f)
 
-llm = OpenAI(temperature=0, model_name="gpt-3.5-turbo")
+llm = OpenAI(temperature=0, model_name="gpt-3.5-turbo-instruct")
 
 chain = RetrievalQAWithSourcesChain.from_llm(
     llm=llm, retriever=vectorstore_openai.as_retriever()

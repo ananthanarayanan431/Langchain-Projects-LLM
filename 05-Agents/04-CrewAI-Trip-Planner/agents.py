@@ -22,7 +22,7 @@ class TravelAgents:
             temperature=0.7,
         )
         self.GeminiGoogle = ChatGoogleGenerativeAI(
-            model="gemini-pro",
+            model="gemini-2.5-flash",
             temperature=0.7,
         )
 

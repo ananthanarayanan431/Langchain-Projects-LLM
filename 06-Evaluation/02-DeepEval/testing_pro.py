@@ -1,5 +1,5 @@
 
-from deepeval.metrics.answer_relevancy import AnswerRelevancy
+from deepeval.metrics import AnswerRelevancyMetric
 from langchain_community.callbacks.confident_callback import DeepEvalCallbackHandler
 from langchain_openai.llms.base import OpenAI
 import constant,os

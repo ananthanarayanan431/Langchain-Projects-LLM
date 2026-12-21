@@ -5,6 +5,7 @@ from tasks import TravelTask
 
 from dotenv import load_dotenv
 load_dotenv()
+import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 
 
 class TripCrew:

@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 
 from langchain_community.document_loaders import ReadTheDocsLoader
 from langchain_openai.embeddings import OpenAIEmbeddings
@@ -32,7 +33,7 @@ def ingest_docs():
         new_url = new_url.replace("langchain-docs", "https:/")
         doc.metadata.update({"source": new_url})
 
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     print(f"Gooing to add {len(documents)} to pinecone")
     PineconeLangchain.from_documents(
         documents,

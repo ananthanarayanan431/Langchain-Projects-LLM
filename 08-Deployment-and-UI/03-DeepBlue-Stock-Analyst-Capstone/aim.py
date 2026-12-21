@@ -17,6 +17,7 @@ import plotly.graph_objects as go
 import constant
 
 load_dotenv()
+import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 
 from langchain_groq.chat_models import ChatGroq
 from langchain_openai.embeddings import OpenAIEmbeddings
@@ -37,7 +38,7 @@ from dotenv import load_dotenv
 from llama_index.llms.openai import OpenAI
 from llama_index.core.storage import StorageContext
 from llama_index.core.response.pprint_utils import pprint_response
-from llama_index.core import VectorStoreIndex,SimpleDirectoryReader,load_index_from_storage,ServiceContext
+from llama_index.core import VectorStoreIndex,SimpleDirectoryReader,load_index_from_storage
 from llama_index.llms.groq import Groq
 from llama_index.core import Settings
 from llama_index.embeddings.openai import OpenAIEmbedding
@@ -122,8 +123,8 @@ def chat_with_pdf():
     storage_path = "./vectorstore"
     documents_path = "./document"
 
-    llm = Groq(model="mixtral-8x7b-32768", api_key=constant.GROQ_API_KEY)
-    service_context = ServiceContext.from_defaults(llm=llm)
+    llm = Groq(model="llama-3.3-70b-versatile", api_key=constant.GROQ_API_KEY)
+    Settings.llm = llm  # ServiceContext was removed in LlamaIndex 0.11; Settings replaces it
 
     @st.cache_resource(show_spinner=False)
     def initialize():
@@ -260,7 +261,7 @@ def Talk_your_home_page():
         st.session_state.vector = FAISS.from_documents(st.session_state.documents, st.session_state.embeddings)
 
     st.title("Company Home page ")
-    llm = ChatGroq(groq_api_key=constant.GROQ_API_KEY,model_name="mixtral-8x7b-32768")
+    llm = ChatGroq(groq_api_key=constant.GROQ_API_KEY,model_name="llama-3.3-70b-versatile")
 
     prompt = ChatPromptTemplate.from_template("""
     Answer the Following question based only on the provided context.

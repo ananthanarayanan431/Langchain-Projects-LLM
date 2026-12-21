@@ -7,7 +7,7 @@ os.environ['OPENAI_API_KEY']=anantha_api
 from langchain import FewShotPromptTemplate, PromptTemplate, LLMChain
 from langchain.llms import OpenAI
 
-llm = OpenAI(model_name="text-davinci-003",temperature=0)
+llm = OpenAI(model_name="gpt-3.5-turbo-instruct",temperature=0)
 
 examples = [
     {

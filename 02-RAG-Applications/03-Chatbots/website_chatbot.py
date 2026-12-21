@@ -2,8 +2,8 @@
 import os
 from constant import GOOGLE_API_KEY,kamalesh_oepnai
 
-os.environ['GOOGLE_API_KEY']= 
-os.environ['OPENAI_API_KEY']=
+os.environ['GOOGLE_API_KEY'] = GOOGLE_API_KEY
+os.environ['OPENAI_API_KEY'] = kamalesh_oepnai
 
 import streamlit as st
 from langchain.document_loaders import UnstructuredURLLoader

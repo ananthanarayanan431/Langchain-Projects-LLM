@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from langchain_core.agents import AgentAction, AgentFinish
 
 load_dotenv()
+import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 import os
 
 os.environ["OPENAI_API_KEY"] = ""

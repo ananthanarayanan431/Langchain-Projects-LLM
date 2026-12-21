@@ -74,7 +74,7 @@ from langchain.chains import RetrievalQA
 from langchain.llms import OpenAI
 
 qa_chain = RetrievalQA.from_chain_type(
-	llm=OpenAI(model="text-davinci-003"),
+	llm=OpenAI(model="gpt-3.5-turbo-instruct"),
 	chain_type="stuff",
 	retriever=retriever
 )
@@ -88,7 +88,7 @@ print("\n\n New Output \n\n")
 from langchain.retrievers import ContextualCompressionRetriever
 from langchain.retrievers.document_compressors import LLMChainExtractor
 
-llm = OpenAI(model="text-davinci-003", temperature=0)
+llm = OpenAI(model="gpt-3.5-turbo-instruct", temperature=0)
 
 compressor = LLMChainExtractor.from_llm(llm)
 compression_retriever = ContextualCompressionRetriever(

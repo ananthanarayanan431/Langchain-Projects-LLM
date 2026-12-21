@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 
 load_dotenv()
+import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 
 from langchain_google_genai.chat_models import ChatGoogleGenerativeAI
 from langchain_google_genai.embeddings import GoogleGenerativeAIEmbeddings
@@ -21,14 +22,14 @@ INDEX_NAME = "anantha"
 
 
 def run_llm(query: str, chat_history: List[Dict[str, Any]] = []):
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     docsearch = PineconeLangchain.from_existing_index(
         embedding=embeddings,
         index_name=INDEX_NAME,
     )
 
     chat = ChatGoogleGenerativeAI(
-        model="gemini-pro",
+        model="gemini-2.5-flash",
         convert_system_message_to_human=True,
         verbose=True,
         temperature=True,

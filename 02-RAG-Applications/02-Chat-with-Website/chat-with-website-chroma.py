@@ -17,6 +17,7 @@ from langchain_community.vectorstores import Chroma
 from dotenv import load_dotenv
 
 load_dotenv()
+import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 
 os.environ["OPENAI_API_KEY"] = ""
 
