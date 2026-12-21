@@ -1,0 +1,10 @@
+# Secrets: keep API keys out of git
+.env
+*.env
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+*.egg-info/
+storage/
+.pytest_cache/

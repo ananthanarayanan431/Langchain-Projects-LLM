@@ -1,0 +1,11 @@
+# BuildKit reads this file because it sits next to the Dockerfile. Paths are relative
+# to the build context (the repo root): send only what the image needs.
+*
+!shared/pyproject.toml
+!shared/llm_config/*.py
+!08-Deployment-and-UI/04-Capstone-Research-Assistant/pyproject.toml
+!08-Deployment-and-UI/04-Capstone-Research-Assistant/uv.lock
+!08-Deployment-and-UI/04-Capstone-Research-Assistant/.python-version
+!08-Deployment-and-UI/04-Capstone-Research-Assistant/app/*.py
+!08-Deployment-and-UI/04-Capstone-Research-Assistant/static
+!08-Deployment-and-UI/04-Capstone-Research-Assistant/data

@@ -1,0 +1,2 @@
+# FlashRank downloads its reranker model here on first run
+.flashrank_cache/

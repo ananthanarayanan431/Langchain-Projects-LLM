@@ -1,0 +1,18 @@
+name: offline tests
+
+# Runs every standalone project's offline test suite (fake models, no API keys).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Run all project test suites
+        run: ./scripts/test_all.sh
