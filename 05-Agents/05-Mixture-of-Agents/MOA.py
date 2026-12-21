@@ -16,12 +16,9 @@ import nest_asyncio
 
 nest_asyncio.apply()
 
-from google.colab import userdata
 import os
 
-os.environ['OPENAI_API_KEY'] = userdata.get('OPENAI_API_KEY')
-os.environ['ANTHROPIC_API_KEY'] = userdata.get('ANTHROPIC_API_KEY')
-os.environ['GROQ_API_KEY']=userdata.get('GROQ_API_KEY')
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 # !pip install -q llama-index-llms-groq
 

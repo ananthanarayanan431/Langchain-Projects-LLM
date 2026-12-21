@@ -8,9 +8,8 @@ Run it with: uv run python "youtube_langchain.py"
 
 # pip install -q openai-whisper
 
-from google.colab import userdata
 import os
-os.environ['OPENAI_API_KEY'] = userdata.get('OPENAI_API_KEY')
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 import yt_dlp
 

@@ -81,8 +81,9 @@ trainer.push_to_hub()
 
 # ! cp -r /content/mistral-finetuned-samsum /content/drive/MyDrive/
 
-from google.colab import drive
-drive.mount('/content/drive')
+# Colab only: mount Google Drive to keep the trained adapter after the session ends.
+# from google.colab import drive
+# drive.mount('/content/drive')
 
 from peft import AutoPeftModelForCausalLM
 from transformers import GenerationConfig

@@ -75,7 +75,7 @@ Combine extras like this: `uv sync --extra agents --extra eval`.
 
 - **CrewAI Trip Planner** has its own environment because it pins an early CrewAI release: `cd 05-Agents/04-CrewAI-Trip-Planner && uv run main.py`.
 - **Former notebooks:** every Jupyter notebook is now a plain `.py` script with the same name. Markdown cells became comments, and `!pip install` lines became comments at the point where they were needed. Outputs were dropped.
-- **GPU scripts** (Llama 2, Mistral and Gemma fine-tuning; Llama 2 and Mistral inference) were written for Google Colab with a GPU, and a few read keys with `google.colab.userdata`. Run them on a GPU machine or paste them into Colab cells, and install what the commented `pip install` lines list. Some early scripts list old library versions there (for example `langchain==0.0.208`).
+- **GPU scripts** (Llama 2, Mistral and Gemma fine-tuning; Llama 2 and Mistral inference) were written for Google Colab with a GPU. Run them on a GPU machine or paste them into Colab cells, and install what the commented `pip install` lines list. Some early scripts list old library versions there (for example `langchain==0.0.208`).
 
 ---
 

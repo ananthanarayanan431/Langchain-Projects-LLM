@@ -8,8 +8,7 @@ Run it with: uv run python "Mesop+Langchain+GroQ.py"
 # !pip -q install -U langchain_community langchain langchain-groq
 
 import os
-from google.colab import userdata
-os.environ["GROQ_API_KEY"] = userdata.get('GROQ_API_KEY')
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 from langchain_core.prompts import ChatPromptTemplate
 from langchain.memory import ChatMessageHistory

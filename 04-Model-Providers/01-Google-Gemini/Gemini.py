@@ -12,12 +12,14 @@ Run it with: uv run python "Gemini.py"
 # !pip install-q google-ai-generativelanguage==0.4.0
 
 import google.generativeai as genai
-from google.colab import userdata
+import os
+
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 from IPython.display import display
 from IPython.display import Markdown
 
-GOOGLE_AI_STUDIO = "your-api-free-yeah"
+GOOGLE_AI_STUDIO = os.environ["GOOGLE_API_KEY"]
 
 genai.configure(api_key=GOOGLE_AI_STUDIO)
 

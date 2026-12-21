@@ -27,9 +27,7 @@ from ragas.metrics import (
 from ragas.metrics.critique import harmfulness
 from ragas.integrations.llama_index import evaluate
 
-from google.colab import userdata
-
-os.environ['OPENAI_API_KEY']="YOUR KEY"
+import llm_config  # loads API keys from the repo-root .env into os.environ
 
 embeddings=OpenAIEmbedding()
 Settings.embed_model=embeddings
