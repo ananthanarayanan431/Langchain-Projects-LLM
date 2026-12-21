@@ -4,7 +4,7 @@ Six retrieval techniques, each fixing a common failure of basic RAG. Work throug
 
 | # | Technique | Code | Fixes |
 |---|-----------|------|-------|
-| 1 | Self-query retriever | [`Advances_RAG_Part_1.py`](Advances_RAG_Part_1.py) | Questions with filters ("red wines after 2015") turned into metadata queries |
+| 1 | Self-query retriever | [`advances_rag_part_1/`](advances_rag_part_1) | Questions with filters ("red wines after 2015") turned into metadata queries |
 | 2 | Parent document retriever | [`advanced_rag_part_2/`](advanced_rag_part_2) | Small chunks that lose context |
 | 3 | Hybrid search (BM25 + vectors) | [`advanced_rag_part_3/`](advanced_rag_part_3) | Exact keywords that embeddings miss |
 | 4 | Contextual compression | [`advanced_rag_part4/`](advanced_rag_part4) | Chunks full of irrelevant text |
