@@ -52,7 +52,7 @@ uv run streamlit run app.py           # Streamlit apps
 | **root** | Original projects (LangChain 0.3). They share the root environment. | `uv sync` once at the repo root, then `uv run …` inside the folder |
 | **own** | New projects (LangChain 1.x / LangGraph). Each has its own `pyproject.toml` and offline tests. | `cd` into the folder, then `uv run 01_*.py` (uv installs automatically) and `uv run pytest` |
 
-**Pick any model provider.** The "own" projects read `LLM_MODEL` from `.env`, for example `openai:gpt-5-mini` (default), `anthropic:claude-sonnet-4-5`, `google_genai:gemini-2.5-flash`, or `ollama:llama3.2`, which is free and runs locally (see [04-Model-Providers/04](04-Model-Providers/04-Local-Models-with-Ollama)).
+**Pick any model provider.** The "own" projects read `LLM_MODEL` from `.env`, for example `openai:gpt-6-luna` (default), `anthropic:claude-sonnet-5-5`, `google_genai:gemini-3.8-flash`, or `ollama:llama3.2`, which is free and runs locally (see [04-Model-Providers/04](04-Model-Providers/04-Local-Models-with-Ollama)).
 
 ### Extra packages per stage (root environment)
 
