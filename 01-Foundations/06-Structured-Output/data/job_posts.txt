@@ -1,0 +1,9 @@
+🚀 We're HIRING!! Acme Robotics (Bengaluru, hybrid 3 days/wk) needs a Senior Backend Engineer.
+You'll own our fleet-telemetry APIs. Must have: Python, PostgreSQL, Kafka. Nice: Rust.
+Comp: 45-60 LPA + ESOPs. 6+ yrs exp pls. Apply: jobs@acme-robotics.example
+---
+junior data analyst wanted @ GreenLeaf Foods. fully remote (India). sql + excel + some python.
+pay not disclosed. fresh grads welcome!!
+---
+Northwind Health — Staff ML Engineer (on-site, Pune). Build LLM evaluation + RAG pipelines.
+Skills: PyTorch, LangChain, vector DBs, Kubernetes. 10+ years. Salary 80L–1.1Cr INR.
