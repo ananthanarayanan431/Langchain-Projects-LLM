@@ -38,3 +38,13 @@ def test_agent_loop_chains_several_tools():
 def test_agent_loop_survives_unknown_tools_and_stops_at_max_steps():
     model = FakeToolModel([tool_call("does_not_exist")] * 3)
     assert loop.run_agent(model, "q", max_steps=3, verbose=False).startswith("Stopped after 3 steps")
+
+
+def test_fake_model_streams_tool_calls_through_create_agent():
+    from langchain.agents import create_agent
+
+    model = FakeToolModel([tool_call("calculator", expression="6*7"), ai("It is 42")])
+    agent = create_agent(model, tools=[calculator])
+    chunks = list(agent.stream({"messages": [{"role": "user", "content": "6*7?"}]}, stream_mode="messages"))
+    assert any(getattr(c, "tool_call_chunks", None) for c, _ in chunks)
+    assert "".join(c.content for c, _ in chunks if c.type == "AIMessageChunk") == "It is 42"

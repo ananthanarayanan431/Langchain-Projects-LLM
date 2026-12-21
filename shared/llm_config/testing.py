@@ -10,11 +10,16 @@ so you can test agents, graphs and tools deterministically.
 from __future__ import annotations
 
 import itertools
-from typing import Any
+import json
+from typing import Any, Iterator
 
-from langchain_core.embeddings import DeterministicFakeEmbedding
+import hashlib
+import math
+
+from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, AIMessageChunk
+from langchain_core.outputs import ChatGenerationChunk
 
 _ids = itertools.count(1)
 
@@ -40,10 +45,51 @@ class FakeToolModel(GenericFakeChatModel):
     def bind_tools(self, tools: Any, **kwargs: Any) -> "FakeToolModel":  # noqa: ARG002
         return self
 
+    def _stream(self, messages, stop=None, run_manager=None, **kwargs: Any) -> Iterator[ChatGenerationChunk]:
+        # The base fake streams `content` word by word, so a tool-call turn (empty
+        # content) would stream nothing. Stream it as one tool_call_chunks chunk,
+        # the way real providers do, so streaming agents work in tests too.
+        message = next(self.messages)
+        if getattr(message, "tool_calls", None):
+            yield ChatGenerationChunk(message=AIMessageChunk(content="", tool_call_chunks=[
+                {"name": c["name"], "args": json.dumps(c["args"]), "id": c["id"], "index": i}
+                for i, c in enumerate(message.tool_calls)
+            ]))
+            return
+        self.messages = itertools.chain([message], self.messages)
+        yield from super()._stream(messages, stop=stop, run_manager=run_manager, **kwargs)
 
-def fake_embeddings(size: int = 256) -> DeterministicFakeEmbedding:
+
+class HashEmbeddings(Embeddings):
+    """Pure-Python fake embeddings (no numpy, no network).
+
+    Each word is hashed into a bucket, so texts that share words get similar
+    vectors: good enough for retrieval tests to behave sensibly.
+    """
+
+    def __init__(self, size: int = 256) -> None:
+        self.size = size
+
+    def _embed(self, text: str) -> list[float]:
+        vec = [0.0] * self.size
+        for word in text.lower().split():
+            word = word.strip(".,;:!?()[]\"'")
+            if word:
+                bucket = int(hashlib.md5(word.encode()).hexdigest(), 16) % self.size
+                vec[bucket] += 1.0
+        norm = math.sqrt(sum(v * v for v in vec)) or 1.0
+        return [v / norm for v in vec]
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return [self._embed(t) for t in texts]
+
+    def embed_query(self, text: str) -> list[float]:
+        return self._embed(text)
+
+
+def fake_embeddings(size: int = 256) -> HashEmbeddings:
     """Deterministic embeddings: the same text always maps to the same vector."""
-    return DeterministicFakeEmbedding(size=size)
+    return HashEmbeddings(size=size)
 
 
 def load_script(path: str):

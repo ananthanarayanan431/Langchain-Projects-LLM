@@ -66,15 +66,55 @@ DeepLake = ACTIVELOOP_TOKEN
 org = ACTIVELOOP_ORG
 
 
+# Which environment variable each provider needs (Ollama runs locally: no key).
+PROVIDER_KEYS = {
+    "openai": "OPENAI_API_KEY",
+    "anthropic": "ANTHROPIC_API_KEY",
+    "google_genai": "GOOGLE_API_KEY",
+    "groq": "GROQ_API_KEY",
+    "mistralai": "MISTRAL_API_KEY",
+}
+
+
+class MissingAPIKeyError(RuntimeError):
+    """Raised when the chosen provider's API key is not configured."""
+
+
+def _check_key(model: str) -> None:
+    provider = model.split(":", 1)[0] if ":" in model else "openai"
+    key = PROVIDER_KEYS.get(provider)
+    if key and not os.environ.get(key):
+        raise MissingAPIKeyError(
+            f"Model '{model}' needs {key}, which is not set.\n"
+            f"  Fix: add {key}=... to {REPO_ROOT / '.env'} (copy .env.example),\n"
+            f"  or switch provider with LLM_MODEL=..., e.g. LLM_MODEL=ollama:llama3.2 (free, local).\n"
+            f"  Tip: every project's offline tests run without any key: uv run pytest"
+        )
+
+
+def _friendly_missing_key_hook(exc_type, exc, tb, _default=__import__("sys").excepthook):
+    """Show a short message instead of a traceback when a script has no API key."""
+    if issubclass(exc_type, MissingAPIKeyError):
+        print(f"\n🔑 {exc}\n", file=__import__("sys").stderr)
+    else:
+        _default(exc_type, exc, tb)
+
+
+__import__("sys").excepthook = _friendly_missing_key_hook
+
+
 def get_chat_model(model: str | None = None, **kwargs):
     """Return a chat model for any provider, chosen by LLM_MODEL in .env.
 
     Switch every project to Claude, Gemini or a local Ollama model by changing
     one line in .env; no code changes needed. Needs LangChain >= 0.3.
+    Raises MissingAPIKeyError (with fix instructions) if the provider key is unset.
     """
     from langchain.chat_models import init_chat_model
 
-    return init_chat_model(model or LLM_MODEL, **kwargs)
+    model = model or LLM_MODEL
+    _check_key(model)
+    return init_chat_model(model, **kwargs)
 
 
 def get_embeddings(model: str | None = None, **kwargs):
