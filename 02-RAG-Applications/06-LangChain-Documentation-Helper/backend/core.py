@@ -29,7 +29,7 @@ def run_llm(query: str, chat_history: List[Dict[str, Any]] = []):
     )
 
     chat = ChatGoogleGenerativeAI(
-        model="gemini-2.5-flash",
+        model="gemini-3.8-flash",
         convert_system_message_to_human=True,
         verbose=True,
         temperature=True,

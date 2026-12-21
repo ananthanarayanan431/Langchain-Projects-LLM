@@ -10,17 +10,17 @@ Local models (Ollama) cost $0 per token: you pay in hardware and electricity.
 
 # USD per 1 million tokens: (input, output, cached input)
 EXAMPLE_PRICES_PER_MILLION: dict[str, tuple[float, float, float]] = {
-    "gpt-5-mini": (0.25, 2.00, 0.025),
-    "gpt-5": (1.25, 10.00, 0.125),
-    "claude-sonnet-4-5": (3.00, 15.00, 0.30),
-    "claude-haiku-4-5": (1.00, 5.00, 0.10),
-    "gemini-2.5-flash": (0.30, 2.50, 0.03),
-    "gemini-2.5-pro": (1.25, 10.00, 0.125),
+    "gpt-6-luna": (0.10, 0.50, 0.01),
+    "gpt-6.1-terra": (1.00, 5.00, 0.05),
+    "gpt-6.2-sol": (2.00, 10.00, 0.10),
+    "claude-sonnet-5-5": (2.00, 10.00, 0.20),
+    "claude-haiku-5-5": (0.10, 0.50, 0.01),
+    "gemini-3.8-flash": (0.75, 3.75, 0.075),
 }
 
 
 def price_for(model_name: str) -> tuple[float, float, float] | None:
-    """Match 'gpt-5-mini-2025-08-07' or 'models/gemini-2.5-flash' to a table entry (longest match wins)."""
+    """Match 'gpt-6-luna-2026-09-22' or 'models/gemini-3.8-flash' to a table entry (longest match wins)."""
     name = model_name.lower()
     matches = [key for key in EXAMPLE_PRICES_PER_MILLION if key in name]
     return EXAMPLE_PRICES_PER_MILLION[max(matches, key=len)] if matches else None

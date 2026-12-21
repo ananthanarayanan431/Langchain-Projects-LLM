@@ -17,7 +17,13 @@ import os
 
 import llm_config  # loads API keys from the repo-root .env into os.environ
 
-from llama_index import VectorStoreIndex, SimpleDirectoryReader
+from llama_index.core import VectorStoreIndex, SimpleDirectoryReader, Settings
+from llama_index.llms.openai import OpenAI
+from llama_index.embeddings.openai import OpenAIEmbedding
+
+# LlamaIndex's defaults are retired OpenAI models, so name current ones explicitly
+Settings.llm = OpenAI(model="gpt-6-luna")
+Settings.embed_model = OpenAIEmbedding(model="text-embedding-3-small")
 
 documents = SimpleDirectoryReader("/content/Data").load_data()
 
@@ -31,9 +37,9 @@ query_engine = index.as_query_engine()
 
 print(query_engine)
 
-from llama_index.retrievers import VectorIndexRetriever
-from llama_index.query_engine import RetrieverQueryEngine
-from llama_index.indices.postprocessor import SimilarityPostprocessor
+from llama_index.core.retrievers import VectorIndexRetriever
+from llama_index.core.query_engine import RetrieverQueryEngine
+from llama_index.core.postprocessor import SimilarityPostprocessor
 
 retriever = VectorIndexRetriever(
     index=index,
@@ -47,13 +53,13 @@ query_engine = RetrieverQueryEngine(retriever=retriever,
 
 response = query_engine.query("What is attention is all you need?")
 
-from llama_index.response.pprint_utils import pprint_response
+from llama_index.core.response.pprint_utils import pprint_response
 
 print(pprint_response(response,show_source=True))
 
 import os
 
-from llama_index import (
+from llama_index.core import (
     VectorStoreIndex,
     SimpleDirectoryReader,
     StorageContext,

@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 load_dotenv()
 import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 
-llm = ChatOpenAI(model="gpt-4o-mini")
+llm = ChatOpenAI(model="gpt-6-luna")
 
 loader = YoutubeLoader.from_youtube_url(
     youtube_url="https://youtu.be/J4Hd5wudIrk?si=3lEfjwZkxTRkwiHb",

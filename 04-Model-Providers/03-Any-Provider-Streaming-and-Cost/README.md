@@ -14,7 +14,7 @@ Choosing a model is a trade-off between quality, speed, cost and privacy, and th
 
 ## How it works
 ```
-LLM_MODEL="anthropic:claude-haiku-4-5"  ─►  get_chat_model()  ─►  same .invoke/.stream/.bind_tools API
+LLM_MODEL="anthropic:claude-haiku-5-5"  ─►  get_chat_model()  ─►  same .invoke/.stream/.bind_tools API
                                                      │
           reply.usage_metadata ─► pricing.cost_usd() ─► $ per call / per workflow
           primary.with_fallbacks([backup])           ─► survives outages
@@ -23,9 +23,9 @@ LLM_MODEL="anthropic:claude-haiku-4-5"  ─►  get_chat_model()  ─►  same .
 
 | Provider | `LLM_MODEL` example | Key in `.env` |
 |----------|---------------------|---------------|
-| OpenAI | `openai:gpt-5-mini` | `OPENAI_API_KEY` |
-| Anthropic (Claude) | `anthropic:claude-sonnet-4-5` | `ANTHROPIC_API_KEY` |
-| Google Gemini | `google_genai:gemini-2.5-flash` | `GOOGLE_API_KEY` |
+| OpenAI | `openai:gpt-6-luna` | `OPENAI_API_KEY` |
+| Anthropic (Claude) | `anthropic:claude-sonnet-5-5` | `ANTHROPIC_API_KEY` |
+| Google Gemini | `google_genai:gemini-3.8-flash` | `GOOGLE_API_KEY` |
 | Ollama (local, free) | `ollama:llama3.2` | none, see [04 · Local Models](../04-Local-Models-with-Ollama) |
 
 ## Run it

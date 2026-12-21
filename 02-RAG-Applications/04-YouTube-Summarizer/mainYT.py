@@ -2,7 +2,7 @@
 from constant import openai_key
 import streamlit as st
 
-from langchain.llms import OpenAI
+from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain
 from langchain.chains import SequentialChain,SimpleSequentialChain
@@ -22,11 +22,12 @@ st.title("YouTube Scipt Generator With Langchain")
 
 prompt = st.text_input("Enter your Prompt")
 
-# llm = OpenAI(model_name='gpt-3.5-turbo-instruct',
+# llm = ChatOpenAI(model_name='gpt-6-luna',
 #              temperature=0.9,
+#              reasoning_effort='none',
 #              max_token=256)
 
-llm = OpenAI(temperature=0.9)
+llm = ChatOpenAI(model="gpt-6-luna", temperature=0.9, reasoning_effort="none")
 
 title_mem=ConversationBufferMemory(input_key="Topic",memory_key="title_hist")
 

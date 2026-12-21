@@ -13,7 +13,7 @@ import llm_config  # noqa: F401  (loads API keys from the repo-root .env)
 genai.configure(api_key=os.getenv('GOOGLE_API_KEY'))
 
 def get_gemini_response(prompt,pdf,input):
-    model = genai.GenerativeModel('gemini-2.5-flash')
+    model = genai.GenerativeModel('gemini-3.8-flash')
     response = model.generate_content([prompt,pdf[0],input])
     return response.text
 

@@ -17,7 +17,7 @@ An agent is a loop where the model decides which tools to call until a task is d
 |---|---------|--------------|-----|
 | 01 | [ReAct Agent](01-ReAct-Agent) | ReAct from scratch with custom callbacks (paper included) | root |
 | 02 | [Code Interpreter Agent](02-Code-Interpreter-Agent) | Python REPL and CSV agents | root |
-| 03 | [PandasAI Data Analysis](03-PandasAI-Data-Analysis) | Natural-language data analysis | root (`--extra agents`) |
+| 03 | [PandasAI Data Analysis](03-PandasAI-Data-Analysis) | Natural-language data analysis: [`cricket/`](03-PandasAI-Data-Analysis/cricket) (India vs England series) and [`pandasai_cricket/`](03-PandasAI-Data-Analysis/pandasai_cricket) (scorecards) | root (`--extra agents`) |
 | 04 | [CrewAI Trip Planner](04-CrewAI-Trip-Planner) | Role-based multi-agent crew | own |
 | 05 | [Mixture of Agents](05-Mixture-of-Agents) | Combining several LLMs | root (`--extra agents`) |
 

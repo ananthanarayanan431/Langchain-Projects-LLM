@@ -26,7 +26,7 @@ from langchain_google_genai.chat_models import ChatGoogleGenerativeAI
 from langchain.vectorstores import Chroma
 from langchain.schema import Document
 
-embeddings = GoogleGenerativeAIEmbeddings(model = "models/embedding-001")
+embeddings = GoogleGenerativeAIEmbeddings(model = "models/gemini-embedding-001")
 
 docs = [
     Document(
@@ -103,7 +103,7 @@ metadata_field_info = [
 ]
 document_content_description = "Brief description of the wine"
 
-llm = ChatGoogleGenerativeAI(model="gemini-pro",temperature=0.8)
+llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash",temperature=0.8)
 
 retriever = SelfQueryRetriever.from_llm(
     llm,

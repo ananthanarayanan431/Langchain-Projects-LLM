@@ -28,7 +28,7 @@ uv run 02_answer_with_citations.py "Can I return a bike I rode 30 km?" # answer 
 uv run 03_retrieval_eval.py                                           # hit rate@4 and MRR, with vs without rerank
 uv run pytest                                                         # offline tests, no API key needed
 ```
-The chat model comes from `LLM_MODEL` and the embeddings from `EMBEDDING_MODEL` in the repo-root `.env` (defaults: `openai:gpt-5-mini`, `openai:text-embedding-3-small`). For a fully free, local setup, use `ollama:llama3.2` and `ollama:nomic-embed-text`.
+The chat model comes from `LLM_MODEL` and the embeddings from `EMBEDDING_MODEL` in the repo-root `.env` (defaults: `openai:gpt-6-luna`, `openai:text-embedding-3-small`). For a fully free, local setup, use `ollama:llama3.2` and `ollama:nomic-embed-text`.
 
 ## Files
 | File | What it shows |

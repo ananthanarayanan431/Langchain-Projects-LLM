@@ -71,7 +71,7 @@ llamaindex = [
 # Agents (stage 05)
 agents = [
     "pandasai>=3",
-    "pandasai-openai",
+    "pandasai-litellm",  # any model ID via LiteLLM
     "llama-index-llms-groq",
     "llama-index-llms-anthropic",
     "llama-index-llms-openai",

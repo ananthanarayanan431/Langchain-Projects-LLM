@@ -53,7 +53,7 @@ def main():
 
         docs = text_splitter.split_documents(data)
 
-        openai_embeddings = OpenAIEmbeddings()
+        openai_embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
         vectordb = Chroma.from_documents(
             documents=docs, embedding=openai_embeddings, persist_directory=DB_DIR
@@ -62,7 +62,7 @@ def main():
         vectordb.persist()
 
         retriever = vectordb.as_retriever(search_kwargs={"k": 3})
-        llm = ChatOpenAI(model_name="gpt-4-turbo-preview")
+        llm = ChatOpenAI(model_name="gpt-6-luna")
 
         qa = RetrievalQA.from_chain_type(
             llm=llm, chain_type="stuff", retriever=retriever

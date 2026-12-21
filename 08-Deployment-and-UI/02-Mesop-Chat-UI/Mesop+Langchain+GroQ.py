@@ -17,7 +17,7 @@ from langchain_groq.chat_models import ChatGroq
 
 chat=ChatGroq(
     temperature=0,
-    model="llama3-70b-8192"
+    model="openai/gpt-oss-120b"
 )
 
 system = """

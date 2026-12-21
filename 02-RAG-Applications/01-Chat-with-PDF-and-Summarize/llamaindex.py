@@ -18,7 +18,7 @@ from IPython.display import Markdown, display
 documents = SimpleDirectoryReader("../pdfs").load_data()
 # print(documents)
 
-Settings.llm = GoogleGenAI(model="gemini-2.5-flash")
+Settings.llm = GoogleGenAI(model="gemini-3.8-flash")
 Settings.embed_model = GoogleGenAIEmbedding(model_name="gemini-embedding-001")
 Settings.chunk_size = 1000
 Settings.chunk_overlap = 200

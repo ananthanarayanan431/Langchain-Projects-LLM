@@ -28,7 +28,7 @@ def get_text_length(text: str) -> int:
 def write_haiku(topic:str)->str:
     """Writes a haiku about a given topic."""
     print(f"write haiku enter with {topic=}")
-    return ChatOpenAI().predict(text=f"Write a haiku about {topic}")
+    return ChatOpenAI(model="gpt-6-luna").predict(text=f"Write a haiku about {topic}")
 
 def find_tool_by_name(tools: List[tool], tool_name: str) -> tool:
     for t in tools:
@@ -73,7 +73,8 @@ if __name__ == "__main__":
 
     llm = ChatOpenAI(
         temperature=0,
-        model_name="gpt-3.5-turbo",
+        model_name="gpt-6-luna",
+        reasoning_effort="none",  # gpt-6-luna accepts temperature only with reasoning off
         stop=["\nObservation"],
         callbacks=[AgentCallbackHandler()],
     )

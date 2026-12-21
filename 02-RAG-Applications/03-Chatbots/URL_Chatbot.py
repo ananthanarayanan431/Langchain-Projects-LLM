@@ -26,7 +26,7 @@ Paste it into a Colab notebook and run the commented `pip install` lines first.
 from langchain.document_loaders import UnstructuredURLLoader
 from langchain.text_splitter import CharacterTextSplitter
 from langchain.embeddings import OpenAIEmbeddings
-from langchain.chat_models import ChatOpenAI
+from langchain_openai import ChatOpenAI
 from langchain.vectorstores import FAISS
 from langchain.vectorstores import Pinecone
 import pinecone
@@ -77,7 +77,7 @@ embeddings=HuggingFaceEmbeddings()
 query_result = embeddings.embed_query("Hello world")
 print(len(query_result))
 
-embeddings = OpenAIEmbeddings()
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 vectorstore=FAISS.from_documents(text_chunks, embeddings)
 
@@ -93,7 +93,7 @@ vectorstore=FAISS.from_documents(text_chunks, embeddings)
 
 #vectorstore=Pinecone.from_documents(text_chunks, embeddings, index_name=index_name)
 
-llm=ChatOpenAI()
+llm=ChatOpenAI(model="gpt-6-luna")
 print(llm)
 
 notebook_login()

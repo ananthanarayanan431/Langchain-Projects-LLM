@@ -53,7 +53,9 @@ import google.generativeai as genai
 
 import os
 
-Gemini_API = ""
+import llm_config  # loads API keys from the repo-root .env into os.environ
+
+Gemini_API = os.environ["GOOGLE_API_KEY"]
 
 genai.configure(api_key=Gemini_API)
 
@@ -61,7 +63,7 @@ os.environ['GOOGLE_API_KEY']=Gemini_API
 
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-embeddings = GoogleGenerativeAIEmbeddings(model = "models/embedding-001")
+embeddings = GoogleGenerativeAIEmbeddings(model = "models/gemini-embedding-001")
 
 vector_index = Chroma.from_texts(texts, embeddings).as_retriever()
 
@@ -85,7 +87,7 @@ prompt = PromptTemplate(
 )
 
 from langchain_google_genai import ChatGoogleGenerativeAI
-model = ChatGoogleGenerativeAI(model="gemini-pro",
+model = ChatGoogleGenerativeAI(model="gemini-3.8-flash",
                              temperature=0.3)
 
 chain = load_qa_chain(model, chain_type="stuff", prompt=prompt)

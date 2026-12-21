@@ -14,7 +14,7 @@ import os
 
 import llm_config  # loads API keys from the repo-root .env into os.environ
 
-from langchain.llms import OpenAI
+from langchain_openai import ChatOpenAI
 from langchain.callbacks import get_openai_callback
 from langchain.prompts import PromptTemplate
 from langchain.chains.summarize import load_summarize_chain
@@ -27,7 +27,7 @@ import openai
 
 # !wget https://s3.amazonaws.com/static.nomic.ai/gpt4all/2023_GPT4All_Technical_Report.pdf
 
-llm = OpenAI(temperature=0.5)
+llm = ChatOpenAI(model="gpt-6-luna", temperature=0.5, reasoning_effort="none")
 
 SAMPLE_PDF = "/content/2023_GPT4All_Technical_Report.pdf"
 if os.path.exists(SAMPLE_PDF):  # optional sample run: download the PDF first (see the wget line above)

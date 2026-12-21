@@ -13,11 +13,12 @@ Run it from this folder (after `uv sync` at the repo root):
 # !pip install -q google-generativeai
 
 
-from langchain.llms import GooglePalm
+# Google's PaLM API was shut down; Gemini replaces it.
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.vectorstores import Pinecone
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.document_loaders import PyPDFDirectoryLoader
-from langchain.embeddings import GooglePalmEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain.chains import RetrievalQA
 from langchain.prompts import PromptTemplate
 
@@ -45,7 +46,7 @@ print(text_chunks[2])
 
 import llm_config  # loads API keys from the repo-root .env into os.environ
 
-embedding = GooglePalmEmbeddings()
+embedding = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
 query_result = embedding.embed_query("Hello World")
 print(len(query_result))
@@ -70,7 +71,7 @@ docs = docsearch.similarity_search(query,k=4)
 
 print(docs)
 
-llm = GooglePalm(temperature=0.7)
+llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash", temperature=0.7)
 
 QA = RetrievalQA.from_chain_type(llm=llm,chain_type="stuff",retriever=docsearch.as_retriever())
 

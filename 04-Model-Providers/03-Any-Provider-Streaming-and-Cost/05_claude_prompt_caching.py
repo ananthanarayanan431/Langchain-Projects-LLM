@@ -22,7 +22,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from llm_config import get_chat_model
 from pricing import cost_usd
 
-CLAUDE = "anthropic:claude-haiku-4-5"
+CLAUDE = "anthropic:claude-haiku-5-5"
 
 # Stand-in for a long, reused context (a handbook, a codebase summary, a contract...).
 HANDBOOK = "\n".join(

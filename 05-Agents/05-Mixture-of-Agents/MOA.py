@@ -30,10 +30,10 @@ from llama_index.llms.anthropic import Anthropic
 from llama_index.llms.groq import Groq
 
 mixture_of_agents_pack = MixtureOfAgentsPack(
-    llm=OpenAI(temperature=0.7),
+    llm=OpenAI(model="gpt-6-luna", temperature=0.7),
     reference_llms=[
-      Anthropic(model="claude-3-opus-20240229"),
-      Groq(model="llama3-70b-8192",temperature=0.7),
+      Anthropic(model="claude-sonnet-5-5"),
+      Groq(model="openai/gpt-oss-120b",temperature=0.7),
     ],
     num_layers=3,
     temperature=0.7,

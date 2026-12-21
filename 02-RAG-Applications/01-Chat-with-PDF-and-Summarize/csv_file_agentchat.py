@@ -7,7 +7,7 @@ os.environ['GOOGLE_API_KEY'] = GOOGLE_API_KEY
 
 import streamlit as st
 from langchain_experimental.agents.agent_toolkits import create_csv_agent
-from langchain.llms import OpenAI
+from langchain_openai import ChatOpenAI
 
 def main():
     st.set_page_config(page_title="Chat with CSV file")
@@ -17,7 +17,7 @@ def main():
 
     if csv_file:
         agent = create_csv_agent(
-            OpenAI(temperature=0.9),
+            ChatOpenAI(model="gpt-6-luna", temperature=0.9, reasoning_effort="none"),
             csv_file,
             verbose=True
         )

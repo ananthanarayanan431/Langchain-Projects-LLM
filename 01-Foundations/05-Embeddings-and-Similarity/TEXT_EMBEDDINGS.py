@@ -16,7 +16,7 @@ import llm_config  # loads API keys from the repo-root .env into os.environ
 
 from langchain.embeddings import OpenAIEmbeddings
 
-embeddings = OpenAIEmbeddings()
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 text = "Hello world"
 

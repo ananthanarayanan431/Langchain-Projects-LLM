@@ -10,7 +10,7 @@ from langchain.embeddings import OpenAIEmbeddings,HuggingFaceEmbeddings
 from langchain.vectorstores import Pinecone
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.llms import CTransformers
-from langchain.chat_models import ChatOpenAI
+from langchain_openai import ChatOpenAI  # the langchain.chat_models version always sends temperature=0.7, which gpt-6-luna rejects
 
 import timeit
 import sys
@@ -95,7 +95,7 @@ llm=CTransformers(model="./model/llama-2-7b-chat.ggmlv3.q4_0.bin",
                   model_type="llama",
                   config={'max_new_tokens':512,
                           'temperature':0.8})
-#llm=ChatOpenAI(model_name="gpt-3.5-turbo")
+#llm=ChatOpenAI(model_name="gpt-6-luna")
 
 qa=RetrievalQA.from_chain_type(llm=llm, chain_type="stuff", retriever=docsearch.as_retriever(search_kwargs={'k': 2}),return_source_documents=True, chain_type_kwargs=chain_type_kwargs)
 

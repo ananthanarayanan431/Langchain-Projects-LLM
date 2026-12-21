@@ -10,7 +10,8 @@ from langchain.document_loaders import UnstructuredURLLoader
 from HTMLTemplate import css,user_template,bot_template
 from langchain.text_splitter import CharacterTextSplitter
 from langchain.embeddings import GooglePalmEmbeddings,OpenAIEmbeddings,HuggingFaceEmbeddings
-from langchain.chat_models import ChatOpenAI,ChatGooglePalm
+from langchain.chat_models import ChatGooglePalm
+from langchain_openai import ChatOpenAI
 from langchain.vectorstores import FAISS
 
 from langchain.llms import GooglePalm,OpenAI,HuggingFaceHub
@@ -37,12 +38,12 @@ def get_text_chunk(data):
     return text_chunks
 
 def get_vector_store(text_chunks):
-    embedding = OpenAIEmbeddings()
+    embedding = OpenAIEmbeddings(model="text-embedding-3-small")
     vector_store = FAISS.from_documents(text_chunks,embedding)
     return vector_store
 
 def get_conversational_chain(vector_store):
-    llm = ChatOpenAI()
+    llm = ChatOpenAI(model="gpt-6-luna")
     memory = ConversationBufferMemory(
         memory_key="chat_history",
         return_messages=True

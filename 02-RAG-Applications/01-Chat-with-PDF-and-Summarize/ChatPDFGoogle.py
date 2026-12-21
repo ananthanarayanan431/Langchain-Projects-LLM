@@ -9,8 +9,8 @@ from PyPDF2 import PdfReader
 from langchain.text_splitter import CharacterTextSplitter,RecursiveCharacterTextSplitter
 import google.generativeai as palm
 
-from langchain.embeddings import GooglePalmEmbeddings
-from langchain.llms import GooglePalm
+# Google's PaLM API was shut down; Gemini replaces it.
+from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGenerativeAI
 from langchain.vectorstores import FAISS
 from langchain.chains import ConversationalRetrievalChain #comes with memory component
 from langchain.memory import ConversationBufferMemory
@@ -30,12 +30,12 @@ def get_text_chunks(text):
     return chunks
 
 def get_vector_store(text_chunks):
-    embeddings = GooglePalmEmbeddings()
+    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
     vector_store = FAISS.from_texts(text_chunks,embeddings)
     return vector_store
 
 def get_conversational_chain(vector_store):
-    llm = GooglePalm()
+    llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash")
     memory = ConversationBufferMemory(memory_key="chat_history",return_messages=True)
     conversation_chain = ConversationalRetrievalChain.from_llm(llm=llm,retriever=vector_store.as_retriever(),memory=memory)
     return conversation_chain

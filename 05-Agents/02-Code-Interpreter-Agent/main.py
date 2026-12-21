@@ -5,7 +5,7 @@ os.environ['OPENAI_API_KEY'] = kamalesh_oepnai
 
 from langchain.agents import AgentType,initialize_agent
 from langchain_experimental.agents import create_csv_agent
-from langchain.chat_models import ChatOpenAI
+from langchain_openai import ChatOpenAI  # the langchain.chat_models version always sends temperature=0.7, which gpt-6-luna rejects
 from langchain_experimental.agents.agent_toolkits import create_python_agent
 from langchain_experimental.tools import PythonREPLTool
 from langchain.tools import Tool
@@ -13,7 +13,7 @@ from langchain.tools import Tool
 def main():
     print("Start....")
     python_agent_executor = create_python_agent(
-        llm=ChatOpenAI(temperature=0,model="gpt-3.5-turbo"),
+        llm=ChatOpenAI(temperature=0,model="gpt-6-luna",reasoning_effort="none"),
         tool=PythonREPLTool(),
         agent_type=AgentType.ZERO_SHOT_REACT_DESCRIPTION,
         verbose=True
@@ -23,7 +23,7 @@ def main():
     #python_agent_executor.run(query)
 
     csv_agent_executor = create_csv_agent(
-        llm=ChatOpenAI(temperature=0,model="gpt-3.5-turbo"),
+        llm=ChatOpenAI(temperature=0,model="gpt-6-luna",reasoning_effort="none"),
         path="Balaji Fast Food Sales.csv",
         verbose=True,
         agent_type= AgentType.ZERO_SHOT_REACT_DESCRIPTION
@@ -48,7 +48,7 @@ def main():
                                              takes an input the entire question and returns the answer after running pandas calculations"""
             ),
         ],
-        llm = ChatOpenAI(temperature=0,model="gpt-3.5-turbo"),
+        llm = ChatOpenAI(temperature=0,model="gpt-6-luna",reasoning_effort="none"),
         agent_type=AgentType.OPENAI_FUNCTIONS,
         verbose=True
     )

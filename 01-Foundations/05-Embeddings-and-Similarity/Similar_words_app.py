@@ -19,7 +19,7 @@ from langchain.vectorstores import FAISS
 
 # !pip install -q langchain-openai
 
-embeddings = OpenAIEmbeddings()
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 from langchain.document_loaders.csv_loader import  CSVLoader
 

@@ -51,7 +51,7 @@ uv run python -m app.ingest                # build the vector index from data/ (
 uv run uvicorn app.main:app --reload       # open http://127.0.0.1:8000
 uv run python -m evals.run_evals           # live evals against your real model (small cost)
 ```
-Keys and models come from the repo-root `.env`, like every other project. `LLM_MODEL` defaults to `openai:gpt-5-mini` and `EMBEDDING_MODEL` to `openai:text-embedding-3-small`. For a fully local setup, use `LLM_MODEL=ollama:llama3.2` and `EMBEDDING_MODEL=ollama:nomic-embed-text`. If you skip `app.ingest`, the index is built automatically on the first chat. The server starts and `/health` works even before any key is set; `/chat` returns a clear `503` until the model is configured.
+Keys and models come from the repo-root `.env`, like every other project. `LLM_MODEL` defaults to `openai:gpt-6-luna` and `EMBEDDING_MODEL` to `openai:text-embedding-3-small`. For a fully local setup, use `LLM_MODEL=ollama:llama3.2` and `EMBEDDING_MODEL=ollama:nomic-embed-text`. If you skip `app.ingest`, the index is built automatically on the first chat. The server starts and `/health` works even before any key is set; `/chat` returns a clear `503` until the model is configured.
 
 ### Things to try in the UI
 1. *"What is reranking and why does it help?"* The answer streams in, with `[rag-fundamentals.md#4]`-style citations.
@@ -76,7 +76,7 @@ curl -N -X POST localhost:8000/chat -H 'content-type: application/json' \
 ## Configuration
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `LLM_MODEL` / `EMBEDDING_MODEL` | `openai:gpt-5-mini` / `openai:text-embedding-3-small` | any `provider:model` LangChain supports |
+| `LLM_MODEL` / `EMBEDDING_MODEL` | `openai:gpt-6-luna` / `openai:text-embedding-3-small` | any `provider:model` LangChain supports |
 | `CAPSTONE_MAX_MODEL_CALLS` | `8` | model calls allowed per request (runaway-loop guard) |
 | `CAPSTONE_MAX_TOOL_CALLS` | `10` | tool calls allowed per request |
 | `CAPSTONE_SUMMARIZE_AFTER_TOKENS` | `6000` | summarize older turns once a thread is this long |

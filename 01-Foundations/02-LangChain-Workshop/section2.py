@@ -9,7 +9,7 @@ from langchain_openai.embeddings import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
 from langchain.chains import RetrievalQA
 from langchain.chains import RetrievalQAWithSourcesChain
-from langchain_openai.llms import OpenAI
+from langchain_openai.chat_models import ChatOpenAI
 
 from constant import openai
 import os
@@ -71,7 +71,7 @@ splitter = RecursiveCharacterTextSplitter(
 
 docs = splitter.split_text(quote)
 
-embeddings = OpenAIEmbeddings(openai_api_key=openai)
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small", openai_api_key=openai)
 
 vectordb = Chroma(
     persist_directory="data",
@@ -83,7 +83,7 @@ vectordb.persist()
 docstorage = Chroma.from_texts(docs,embeddings)
 
 qa = RetrievalQA.from_chain_type(
-    llm = OpenAI(model_name="gpt-3.5-turbo-instruct"),
+    llm = ChatOpenAI(model="gpt-6-luna"),
     chain_type="stuff",
     retriever = docstorage.as_retriever()
 )
@@ -95,7 +95,7 @@ quote = "There is a kingdom of lycee fruit that are alive and thriving in Icelan
         "taken advantage of and are not fast enough for you."
 
 qa1 = RetrievalQAWithSourcesChain.from_chain_type(
-    llm = OpenAI(model_name="gpt-3.5-turbo-instruct"),
+    llm = ChatOpenAI(model="gpt-6-luna"),
     chain_type="stuff",
     retriever = docstorage.as_retriever(),
 )

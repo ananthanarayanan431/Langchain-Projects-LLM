@@ -8,7 +8,7 @@ os.environ['OPENAI_API_KEY'] = anantha_api
 client = OpenAI()
 
 completion = client.chat.completions.create(
-    model="gpt-3.5-turbo",
+    model="gpt-6-luna",  # gpt-3.5-turbo was shut down on Oct 23, 2026
     messages=[
         {"role":"system","content":"you're helpful assisstant."},
         {"role":"user","content":"Tell me about India"}

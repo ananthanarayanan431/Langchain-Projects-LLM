@@ -6,13 +6,14 @@ os.environ['OPENAI_API_KEY']=anantha_api
 
 
 from langchain import PromptTemplate, LLMChain
-from langchain.llms import OpenAI
+from langchain_openai import ChatOpenAI
 
 from langchain import FewShotPromptTemplate
 
-llm = OpenAI(
-    model_name="gpt-3.5-turbo-instruct",
-    temperature=0
+llm = ChatOpenAI(
+    model="gpt-6-luna",
+    temperature=0,
+    reasoning_effort="none",
 )
 
 template = """

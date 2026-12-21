@@ -38,7 +38,7 @@ uv run 06_llm_chatbot_and_streaming.py      # needs LLM_MODEL + key in the root 
 uv run 07_react_agent_graph.py              # needs LLM_MODEL + key in the root .env
 uv run pytest                               # offline tests, no API key needed
 ```
-The model comes from `LLM_MODEL` in the repo-root `.env` (default `openai:gpt-5-mini`). Use `ollama:llama3.2` to run scripts 06–07 for free on your machine.
+The model comes from `LLM_MODEL` in the repo-root `.env` (default `openai:gpt-6-luna`). Use `ollama:llama3.2` to run scripts 06–07 for free on your machine.
 
 ## Files
 | File | What it shows |

@@ -5,14 +5,12 @@ import os
 
 from langchain.agents import tool
 from langchain.agents import AgentType,Tool,initialize_agent
-from langchain_openai.llms import OpenAI
 from langchain_openai.embeddings import OpenAIEmbeddings
 from langchain.tools import StructuredTool
 from langchain_core.pydantic_v1 import BaseModel, Field
 from langchain_community.tools import format_tool_to_openai_function
 from langchain.chains import LLMChain
 from langchain.chains import RetrievalQA
-from langchain_openai.llms import OpenAI
 from langchain.prompts import PromptTemplate
 from langchain.callbacks.base import BaseCallbackHandler
 from langchain_core.prompts import ChatPromptTemplate
@@ -54,7 +52,7 @@ tools = [
     )
 ]
 
-llm = OpenAI(temperature=0,openai_api_key=openai)
+llm = ChatOpenAI(model="gpt-6-luna", temperature=0, reasoning_effort="none", openai_api_key=openai)
 agent = initialize_agent(tools,llm,agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION,verbose=True)
 
 question = "Run a finacial report for that calculates net income for Hooli"
@@ -95,7 +93,7 @@ class CallingItBack(BaseCallbackHandler):
     def on_llm_new_token(self,token:str,**kwargs)-> None:
         print(repr(token))
 
-llm = OpenAI(model_name="gpt-3.5-turbo-instruct",streaming=True)
+llm = ChatOpenAI(model="gpt-6-luna", streaming=True)
 
 prompt_template = "What does {thing} smell like?"
 
@@ -107,7 +105,7 @@ chain = LLMChain(
 # output = chain.run({"thing":"space"},callbacks=[CallingItBack()])
 # print(output)
 
-model = ChatOpenAI(streaming=True,temperature=0,verbose=0)
+model = ChatOpenAI(model="gpt-6-luna", streaming=True, temperature=0, reasoning_effort="none", verbose=0)
 prompt = ChatPromptTemplate.from_template("Answer a question with a strict process and deep analysis {question}")
 
 chain = prompt | model
@@ -119,7 +117,7 @@ response = chain.invoke({"question":"who is the walrus?"})
 evaluator = load_evaluator(
     "criteria",
     criteria="relevance",
-    llm = ChatOpenAI()
+    llm = ChatOpenAI(model="gpt-6-luna")
 )
 
 eval_result = evaluator.evaluate_strings(prediction="The captial of new york is albany",
@@ -134,7 +132,7 @@ custom_criteria = {
     "truthfulness":"Is the writing honest and factual?"
 }
 
-evaluator1 = load_evaluator("criteria",criteria=custom_criteria,llm=ChatOpenAI())
+evaluator1 = load_evaluator("criteria",criteria=custom_criteria,llm=ChatOpenAI(model="gpt-6-luna"))
 
 eval_result1 = evaluator1.evaluate_strings(
     input="What is the best Intalian restaurant in the New york City?",
@@ -153,10 +151,10 @@ splitter = RecursiveCharacterTextSplitter(
 )
 
 doc = splitter.split_documents(data)
-embeddings = OpenAIEmbeddings()
+embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 docstorage = Chroma.from_documents(doc,embeddings)
-llm = OpenAI(model_name="gpt-3.5-turbo-instruct")
+llm = ChatOpenAI(model="gpt-6-luna")
 
 qa = RetrievalQA.from_chain_type(
     llm=llm,

@@ -31,7 +31,7 @@ uv run 02_validation_and_retry.py        # invoice extraction with validation + 
 uv run 03_agent_response_format.py       # an agent that uses a tool, then returns a typed report
 uv run pytest                            # offline tests, no API key needed
 ```
-The model comes from `LLM_MODEL` in the repo-root `.env` (default `openai:gpt-5-mini`). Any provider that supports tool calling works.
+The model comes from `LLM_MODEL` in the repo-root `.env` (default `openai:gpt-6-luna`). Any provider that supports tool calling works.
 
 ## Files
 | File | What it shows |

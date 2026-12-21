@@ -1,6 +1,6 @@
 
 from langchain.document_loaders import YoutubeLoader
-from langchain.llms import OpenAI
+from langchain_openai import ChatOpenAI
 from langchain.chains.summarize import load_summarize_chain
 import os
 
@@ -20,7 +20,7 @@ print(f"Author name {result[0].metadata['author']} and length is {result[0].meta
 
 print(result) #complete transcript
 
-llm = OpenAI(temperature=0.8)
+llm = ChatOpenAI(model="gpt-6-luna", temperature=0.8, reasoning_effort="none")
 
 chain = load_summarize_chain(llm=llm,chain_type='stuff',verbose=True)
 

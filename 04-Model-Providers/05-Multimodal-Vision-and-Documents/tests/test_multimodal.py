@@ -34,9 +34,9 @@ def test_image_block_is_base64_with_mime_type():
 def test_standard_blocks_are_translated_for_each_provider():
     message = ask_about("What is this?", image_block(receipt.SAMPLES / "receipt.png"),
                         image_url_block("https://example.com/cat.png"), pdf_block(pdf.SAMPLES / "store_report.pdf"))
-    openai = ChatOpenAI(model="gpt-5-mini", api_key="x")._get_request_payload([message])["messages"][0]["content"]
+    openai = ChatOpenAI(model="gpt-6-luna", api_key="x")._get_request_payload([message])["messages"][0]["content"]
     assert [b["type"] for b in openai] == ["text", "image_url", "image_url", "file"]
-    claude = ChatAnthropic(model="claude-sonnet-4-5", api_key="x")._get_request_payload([message])["messages"][0]["content"]
+    claude = ChatAnthropic(model="claude-sonnet-5-5", api_key="x")._get_request_payload([message])["messages"][0]["content"]
     assert [b["type"] for b in claude] == ["text", "image", "image", "document"]
 
 

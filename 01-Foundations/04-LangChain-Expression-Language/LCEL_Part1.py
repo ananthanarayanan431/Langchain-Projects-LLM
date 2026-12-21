@@ -11,7 +11,7 @@ from langchain.chains import LLMChain
 from langchain.schema.output_parser import StrOutputParser
 from langchain.output_parsers.openai_functions import JsonOutputFunctionsParser
 
-llm = ChatOpenAI()
+llm = ChatOpenAI(model="gpt-6-luna")
 prompt = ChatPromptTemplate.from_template("Tell me about the Nutritional Value of {input}")
 
 chain = LLMChain(llm=llm,prompt=prompt)

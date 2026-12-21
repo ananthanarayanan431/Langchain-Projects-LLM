@@ -15,7 +15,7 @@ genai.configure(api_key=os.getenv('GOOGLE_API_KEY'))
 # print(genai)
 #function and provides queries as response
 def get_gemini_response(question,prompt):
-    model=genai.GenerativeModel('gemini-2.5-flash')
+    model=genai.GenerativeModel('gemini-3.8-flash')
     response=model.generate_content([prompt[0],question])
     return response.text
 

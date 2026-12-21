@@ -33,12 +33,12 @@ from ragas.integrations.llama_index import evaluate
 
 import llm_config  # loads API keys from the repo-root .env into os.environ
 
-embeddings=OpenAIEmbedding()
+embeddings=OpenAIEmbedding(model="text-embedding-3-small")
 Settings.embed_model=embeddings
 
-generator_llm=OpenAI(model="gpt-4o-mini")
-critics_llm=OpenAI(model="gpt-4o-mini")
-evalutor_llm=OpenAI(model="gpt-4o-mini")
+generator_llm=OpenAI(model="gpt-6-luna")
+critics_llm=OpenAI(model="gpt-6-luna")
+evalutor_llm=OpenAI(model="gpt-6-luna")
 
 PATH="./STORE"
 

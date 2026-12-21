@@ -11,7 +11,7 @@ import os
 
 os.environ['OPENAI_API_KEY'] = openai
 
-model = ChatOpenAI(openai_api_key=openai,temperature=0)
+model = ChatOpenAI(model="gpt-6-luna", openai_api_key=openai, temperature=0, reasoning_effort="none")
 prompt = ChatPromptTemplate.from_template("You're are a helpful personal assistant."
                                           "Answer the following question: {question}")
 
@@ -31,7 +31,7 @@ inputs = [{'question':"What's shaking on shakedown street?"},
 #     print(result.content)
 
 vectorstore = Chroma.from_texts(['Nothing is shaking on shakedown street.'],
-                               embedding=OpenAIEmbeddings())
+                               embedding=OpenAIEmbeddings(model="text-embedding-3-small"))
 
 retriever = vectorstore.as_retriever()
 

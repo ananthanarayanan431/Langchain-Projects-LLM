@@ -12,8 +12,8 @@ USAGE = {"input_tokens": 1000, "output_tokens": 500, "total_tokens": 1500}
 
 
 def test_estimate_cost_uses_price_table_and_skips_unknown_models():
-    assert estimate_cost("gpt-5-mini", 1_000_000, 0) == 0.25
-    assert estimate_cost("gpt-5-mini-2025-08-07", 0, 1_000_000) == 2.0  # dated versions match by prefix
+    assert estimate_cost("gpt-6-luna", 1_000_000, 0) == 0.10
+    assert estimate_cost("gpt-6-luna-2026-09-22", 0, 1_000_000) == 0.50  # dated versions match by prefix
     assert estimate_cost("llama3.2", 100, 100) is None
     assert estimate_cost(None, 100, 100) is None
 
@@ -43,10 +43,10 @@ def test_tool_errors_are_recorded_and_the_agent_recovers(tmp_path):
 def test_report_summarises_runs_cost_and_error_rate(tmp_path):
     path = tmp_path / "t.jsonl"
     rows = [
-        {"trace_id": "a", "kind": "llm", "name": "gpt-5-mini", "latency_ms": 900, "input_tokens": 10,
+        {"trace_id": "a", "kind": "llm", "name": "gpt-6-luna", "latency_ms": 900, "input_tokens": 10,
          "output_tokens": 5, "cost_usd": 0.001, "error": None},
         {"trace_id": "a", "kind": "tool", "name": "get_weather", "latency_ms": 20, "error": "ValueError: x"},
-        {"trace_id": "b", "kind": "llm", "name": "gpt-5-mini", "latency_ms": 300, "input_tokens": 1,
+        {"trace_id": "b", "kind": "llm", "name": "gpt-6-luna", "latency_ms": 300, "input_tokens": 1,
          "output_tokens": 1, "cost_usd": 0.002, "error": None},
     ]
     path.write_text("\n".join(json.dumps(r) for r in rows))
@@ -55,7 +55,7 @@ def test_report_summarises_runs_cost_and_error_rate(tmp_path):
     assert summary["total_cost_usd"] == 0.003
     assert summary["total_tokens"] == 17
     assert summary["error_rate"] == round(1 / 3, 3)
-    assert summary["slowest_steps"][0] == ("llm", "gpt-5-mini", 900)
+    assert summary["slowest_steps"][0] == ("llm", "gpt-6-luna", 900)
 
 
 def test_langsmith_config_has_searchable_name_tags_and_metadata(monkeypatch):

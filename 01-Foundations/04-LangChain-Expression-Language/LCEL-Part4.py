@@ -12,7 +12,7 @@ from langchain_openai.chat_models import ChatOpenAI
 from langchain.schema.output_parser import StrOutputParser
 from langchain.schema.runnable import RunnableParallel
 
-llm = ChatOpenAI()
+llm = ChatOpenAI(model="gpt-6-luna")
 
 def length_function(text)->int:
     return len(text)
@@ -33,7 +33,7 @@ chain = {
 
 # print(chain.invoke({"foo":"bar","bar":"gah"}))
 
-model = ChatOpenAI()
+model = ChatOpenAI(model="gpt-6-luna")
 prompt = ChatPromptTemplate.from_template("Tell me a joke about {topic}")
 chain = prompt | model
 
@@ -81,7 +81,7 @@ bad_llm = ChatOpenAI(model_name="gpt-fake")
 bad_chain = chat_prompt | bad_llm | StrOutputParser()
 
 
-llm = ChatOpenAI()
+llm = ChatOpenAI(model="gpt-6-luna")
 good_chain = fallback_prompt | llm
 
 

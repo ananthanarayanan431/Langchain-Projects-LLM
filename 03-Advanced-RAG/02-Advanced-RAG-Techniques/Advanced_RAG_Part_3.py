@@ -35,7 +35,7 @@ from langchain.vectorstores import FAISS
 
 from langchain_google_genai.embeddings import GoogleGenerativeAIEmbeddings
 
-embeddings = GoogleGenerativeAIEmbeddings(model = "models/embedding-001")
+embeddings = GoogleGenerativeAIEmbeddings(model = "models/gemini-embedding-001")
 
 cricket_doc_list = [
     "I enjoy playing cricket",

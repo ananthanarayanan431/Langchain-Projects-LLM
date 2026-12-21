@@ -4,7 +4,6 @@ from constant import huggingface,openai
 import os
 
 from langchain_community.llms import HuggingFaceHub
-from langchain_openai.llms import OpenAI
 from langchain.prompts import PromptTemplate
 from langchain.chains import LLMChain
 from langchain_openai.chat_models import ChatOpenAI
@@ -17,7 +16,7 @@ from langchain.memory import ConversationSummaryMemory
 llm = HuggingFaceHub(repo_id="tiiuae/falcon-7b-instruct",huggingfacehub_api_token=huggingface)
 question = "Can you still have fun?"
 
-llm1 = OpenAI(openai_api_key=openai)
+llm1 = ChatOpenAI(model="gpt-6-luna", openai_api_key=openai)
 
 
 # output = llm.invoke(question)
@@ -35,7 +34,7 @@ llm_chain = LLMChain(prompt=prompt,llm=llm)
 # print(llm_chain.invoke(question))
 
 
-llm2 = ChatOpenAI(temperature=0,openai_api_key=openai)
+llm2 = ChatOpenAI(model="gpt-6-luna", temperature=0, reasoning_effort="none", openai_api_key=openai)
 
 template = ChatPromptTemplate.from_messages([
     ("system", "You are a helpful AI bot."),

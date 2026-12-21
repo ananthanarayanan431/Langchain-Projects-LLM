@@ -11,9 +11,9 @@ Prompting and RAG solve most problems. Fine-tune when you need a consistent styl
 ## Projects, in order
 | # | Project | You'll learn | Env |
 |---|---------|--------------|-----|
-| 01 | [OpenAI Fine-Tuning](01-OpenAI-Fine-Tuning) | Dataset prep (`medical.py`) → fine-tune (`fine_tuning.py`) → inference (`main.py`) | root |
-| 02 | [Llama 2 Fine-Tuning](02-Llama-2-Fine-Tuning) | QLoRA in Colab, testing the tuned model, Text-to-SQL | Colab (GPU) |
-| 03 | [Mistral Fine-Tuning](03-Mistral-Fine-Tuning) | MistralOrca inference, Mistral fine-tuning with PEFT/TRL | Colab (GPU) |
+| 01 | [OpenAI Fine-Tuning](01-OpenAI-Fine-Tuning) | Dataset prep (`medical.py`) → fine-tune (`fine_tuning.py`) → inference (`main.py`). OpenAI shut down self-serve fine-tuning on Dec 15, 2026, so the job step no longer runs; read it for the workflow | root |
+| 02 | [Llama 2 Fine-Tuning](02-Llama-2-Fine-Tuning) | QLoRA in Colab ([`fine_tune_llama2/`](02-Llama-2-Fine-Tuning/fine_tune_llama2): train → merge and push), testing the tuned model, Text-to-SQL | Colab (GPU) |
+| 03 | [Mistral Fine-Tuning](03-Mistral-Fine-Tuning) | MistralOrca inference ([`mistralorca_7b_huggingface/`](03-Mistral-Fine-Tuning/mistralorca_7b_huggingface)), Mistral fine-tuning with PEFT/TRL ([`mistral_finetuning/`](03-Mistral-Fine-Tuning/mistral_finetuning): train → inference) | Colab (GPU) |
 
 Also see [04-Model-Providers/02-Google-Gemma](../04-Model-Providers/02-Google-Gemma) for Gemma fine-tuning.
 

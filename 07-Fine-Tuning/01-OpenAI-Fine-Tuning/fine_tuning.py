@@ -1,4 +1,7 @@
 
+# NOTE: OpenAI shut down its self-serve fine-tuning API on Dec 15, 2026, and gpt-3.5-turbo
+# on Oct 23, 2026. The fine-tuning job below no longer runs; it is kept to show the workflow
+# (upload JSONL -> create job -> call the tuned model). The base-model calls use gpt-6-luna.
 import os
 import openai
 import json
@@ -70,7 +73,7 @@ Pass the model to chat completion API
 test_report = test['report'].iloc[1]
 
 completion = client.chat.completions.create(
-    model="gpt-3.5-turbo",
+    model="gpt-6-luna",
     messages=[
         {'role':'system','content':system_prompt},
         {'role':'user','content':test_report}
@@ -105,7 +108,7 @@ ground_truth_classes = []
 for line in test.iterrows():
     report,specialty = line[1]['report'],line[1]['medical_specialty']
     ground_truth_classes.append(specialty.strip())
-    prediction = classify_report(report=report,model='gpt-3.5-turbo')
+    prediction = classify_report(report=report,model='gpt-6-luna')
     predited_classes.append(prediction.choices[0].message.content.strip())
 
 import numpy as np
