@@ -1,8 +1,8 @@
-"""Advanced_RAG_Part_3
+"""Shared setup for the hybrid search examples.
 
-Converted from the Jupyter notebook Advanced_RAG_Part_3.ipynb.
-Run it from this folder (after `uv sync` at the repo root):
-    uv run python "Advanced_RAG_Part_3.py"
+Loads API keys, creates the Gemini embeddings and the cricket documents, and
+builds the two retrievers that the ensemble combines. Not meant to be run on its
+own: run the numbered files instead.
 """
 
 # !pip install -q langchain_experimental langchain_core google-generativeai==0.3.1 google-ai-generativelanguage==0.4.0 langchain-google-genai
@@ -18,11 +18,6 @@ import llm_config  # loads API keys from the repo-root .env into os.environ
 
 # !pip show langchain
 
-# # **Hybrid Search**
-
-# BM25 Retriever - Sparse retriever
-
-import os
 import google.generativeai as genai
 
 genai.configure(api_key=os.environ["GOOGLE_API_KEY"])
@@ -48,30 +43,16 @@ cricket_doc_list = [
     "I play cricket with my friends on weekends"
 ]
 
-bm25_retriever = BM25Retriever.from_texts(cricket_doc_list)
-bm25_retriever.k=2
 
-print(bm25_retriever.get_relevant_documents("Cricket"))
+def build_bm25_retriever():
+    """BM25 Retriever - Sparse retriever (keyword matching, no API call)."""
+    bm25_retriever = BM25Retriever.from_texts(cricket_doc_list)
+    bm25_retriever.k=2
+    return bm25_retriever
 
-print(bm25_retriever.get_relevant_documents("a sports"))
 
-print(bm25_retriever.dict)
-
-# Embeddings - Dense retrievers FAISS
-
-faiss_vectorstore = FAISS.from_texts(cricket_doc_list,embeddings)
-faiss_retriever = faiss_vectorstore.as_retriever(search_kwargs={"k": 2})
-
-print(faiss_retriever.get_relevant_documents("A Playing Cricket"))
-
-# Ensemble Retriever
-
-ensemble_retriever = EnsembleRetriever(retrievers=[bm25_retriever, faiss_retriever],
-                                       weights=[0.5, 0.5])
-
-docs = ensemble_retriever.get_relevant_documents("Playing Cricket")
-
-print(docs)
-
-docs = ensemble_retriever.get_relevant_documents("Sachin Tendulkar")
-print(docs)
+def build_faiss_retriever():
+    """Embeddings - Dense retriever over a FAISS index (embeds the documents with Gemini)."""
+    faiss_vectorstore = FAISS.from_texts(cricket_doc_list,embeddings)
+    faiss_retriever = faiss_vectorstore.as_retriever(search_kwargs={"k": 2})
+    return faiss_retriever
