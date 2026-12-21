@@ -1,4 +1,4 @@
-# Langchain-Projects-LLM
+# LLM Engineering Course
 
 A hands-on, **step-by-step course** for building LLM applications: from your first prompt to RAG, agents, MCP, evaluation, fine-tuning and a deployed capstone. Every project is runnable code with OpenAI, Claude, Gemini or free local models, using LangChain, LangGraph, LlamaIndex, CrewAI and more.
 
@@ -22,8 +22,8 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 **2. Clone and install**
 
 ```bash
-git clone https://github.com/ananthanarayanan431/Langchain-Projects-LLM.git
-cd Langchain-Projects-LLM
+git clone https://github.com/ananthanarayanan431/llm-engineering-course.git
+cd llm-engineering-course
 uv sync            # installs Python 3.11 + core packages into .venv
 ```
 
