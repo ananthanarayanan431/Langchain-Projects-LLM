@@ -12,7 +12,7 @@ Basic RAG often retrieves the wrong chunks. This stage covers the techniques tha
 | # | Project | You'll learn | Env |
 |---|---------|--------------|-----|
 | 01 | [LlamaIndex](01-LlamaIndex) | RAG with LlamaIndex using OpenAI and Llama 2 | root (`--extra llamaindex`) |
-| 02 | [Advanced RAG Techniques](02-Advanced-RAG-Techniques) | Six notebooks, in order: self-query → parent doc → hybrid → compression → HyDE → RAG Fusion | Colab / root |
+| 02 | [Advanced RAG Techniques](02-Advanced-RAG-Techniques) | Six scripts, in order: self-query → parent doc → hybrid → compression → HyDE → RAG Fusion | Colab / root |
 | 03 | [Reranking & Citations](03-Reranking-and-Citations) | Retrieve 20 → rerank to 4 → answer with checked citations; retrieval metrics | own |
 
 ## Ready to move on when you can…

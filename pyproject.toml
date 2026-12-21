@@ -106,7 +106,7 @@ apps = [
 whisper = ["openai-whisper"]
 
 [dependency-groups]
-# Installed by default: run any notebook locally with `uv run jupyter lab`
+# Installed by default: Jupyter, if you want to explore a script interactively (`uv run jupyter lab`)
 dev = ["jupyterlab", "ipykernel", "ipywidgets"]
 
 [tool.uv]

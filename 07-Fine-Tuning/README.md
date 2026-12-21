@@ -17,7 +17,7 @@ Prompting and RAG solve most problems. Fine-tune when you need a consistent styl
 
 Also see [04-Model-Providers/02-Google-Gemma](../04-Model-Providers/02-Google-Gemma) for Gemma fine-tuning.
 
-> **Hardware:** the open-model notebooks need an NVIDIA GPU. Use Google Colab (a free T4 is enough for 7B models with QLoRA). Locally, `uv sync --extra finetune` installs the libraries.
+> **Hardware:** the open-model scripts need an NVIDIA GPU. Use Google Colab (a free T4 is enough for 7B models with QLoRA). Locally, `uv sync --extra finetune` installs the libraries.
 
 ## Ready to move on when you can…
 - [ ] explain LoRA and why QLoRA fits a 7B model on one GPU

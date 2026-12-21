@@ -43,8 +43,6 @@ uv run section1.py                    # plain Python scripts
 
 cd 02-RAG-Applications/01-Chat-with-PDF-and-Summarize
 uv run streamlit run app.py           # Streamlit apps
-
-uv run jupyter lab                    # notebooks (run from the repo root)
 ```
 
 ### Two kinds of project
@@ -76,8 +74,8 @@ Combine extras like this: `uv sync --extra agents --extra eval`.
 ### Notes
 
 - **CrewAI Trip Planner** has its own environment because it pins an early CrewAI release: `cd 05-Agents/04-CrewAI-Trip-Planner && uv run main.py`.
-- **GPU notebooks** (Llama 2, Mistral and Gemma fine-tuning; Llama 2 and Mistral inference) were written for Google Colab with a GPU. Open them in Colab: each notebook's first cells install what it needs.
-- Some early notebooks pin old library versions in their `!pip install` cells (for example `langchain==0.0.208`). They still run in Colab as written.
+- **Former notebooks:** every Jupyter notebook is now a plain `.py` script with the same name. Markdown cells became comments, and `!pip install` lines became comments at the point where they were needed. Outputs were dropped.
+- **GPU scripts** (Llama 2, Mistral and Gemma fine-tuning; Llama 2 and Mistral inference) were written for Google Colab with a GPU, and a few read keys with `google.colab.userdata`. Run them on a GPU machine or paste them into Colab cells, and install what the commented `pip install` lines list. Some early scripts list old library versions there (for example `langchain==0.0.208`).
 
 ---
 
