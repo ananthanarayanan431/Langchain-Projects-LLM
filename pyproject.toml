@@ -115,5 +115,3 @@ package = false
 [tool.uv.sources]
 llm-config = { path = "shared", editable = true }
 
-[tool.uv.workspace]
-exclude = ["05-Agents/04-CrewAI-Trip-Planner"]
