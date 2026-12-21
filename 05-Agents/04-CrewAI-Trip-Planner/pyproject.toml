@@ -1,17 +1,27 @@
-
-[tool.poetry]
-name = "Trip-planner"
+[project]
+name = "trip-planner"
 version = "0.1.0"
 description = "Simple AI trip planner"
-authors = ["Anantha, Narayanan"]
+authors = [{ name = "Anantha Narayanan" }]
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "llm-config",
+    "crewai==0.1.24",
+    "unstructured==0.10.25",
+    "pyowm==3.3.0",
+    "python-dotenv>=1.0.0",
+    "langchain-openai>=0.0.5,<0.1",
+    "langchain-google-genai>=0.0.6,<0.1",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.9.0,<3.12"
-crewai = "0.1.24"
-unstructured = '==0.10.25'
-pyowm = '3.3.0'
-python-dotenv = "1.0.0"
-langchain-openai = "^0.0.5"
+# Separate from the repo-root environment: this pins the early CrewAI release
+# (LangChain 0.1.x) that the code was written for. Run with `uv run main.py`
+# from this folder.
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+llm-config = { path = "../../shared", editable = true }
 
 [tool.pyright]
 # https://github.com/microsoft/pyright/blob/main/docs/configuration.md
@@ -22,7 +32,3 @@ exclude = [".cache"]
 # https://beta.ruff.rs/docs/configuration/
 select = ['E', 'W', 'F', 'I', 'B', 'C4', 'ARG', 'SIM']
 ignore = ['W291', 'W292', 'W293']
-
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"

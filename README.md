@@ -4,7 +4,71 @@ Hands-on projects with Large Language Models (OpenAI GPT, Llama 2, Mistral, Gemi
 
 The repo is ordered as a **learning path**. Work through the stages in number order: each stage builds on the ideas from the one before it.
 
-> Most projects need API keys (OpenAI, Google, Hugging Face, Pinecone, Serper and so on). Put them in the `constant.py` or `.env` file inside the project folder. **Never commit real keys.**
+---
+
+## Quick start
+
+The repo uses [uv](https://docs.astral.sh/uv/) to manage Python and packages. One command sets up everything; you don't need to install Python yourself.
+
+**1. Install uv** (once)
+
+```bash
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+**2. Clone and install**
+
+```bash
+git clone https://github.com/ananthanarayanan431/Langchain-Projects-LLM.git
+cd Langchain-Projects-LLM
+uv sync            # installs Python 3.11 + core packages into .venv
+```
+
+**3. Add your API keys** in one place
+
+```bash
+cp .env.example .env     # then open .env and paste the keys you need
+```
+
+Every project reads its keys from this root `.env` file through its `constant.py`, so you never have to paste keys into the code. `.env` is git-ignored. **Never commit real keys.**
+
+**4. Run a project** from inside its folder
+
+```bash
+cd 01-Foundations/02-LangChain-Workshop
+uv run section1.py                    # plain Python scripts
+
+cd 02-RAG-Applications/01-Chat-with-PDF-and-Summarize
+uv run streamlit run app.py           # Streamlit apps
+
+uv run jupyter lab                    # notebooks (run from the repo root)
+```
+
+### Extra packages per stage
+
+`uv sync` installs what stages 01–04 need. Later stages use optional extras, so you only download what you use:
+
+| Extra | Command | Needed for |
+|-------|---------|-----------|
+| `llamaindex` | `uv sync --extra llamaindex` | 03 · LlamaIndex, `llamaindex.py` |
+| `agents` | `uv sync --extra agents` | 05 · PandasAI, Mixture of Agents |
+| `eval` | `uv sync --extra eval` | 06 · RAGAS, DeepEval |
+| `apps` | `uv sync --extra apps` | 08 · FastAPI, Mesop, DeepBlue; Replicate chatbot |
+| `huggingface` | `uv sync --extra huggingface` | Local Hugging Face models (PyTorch, Transformers, sentence-transformers). Large download. |
+| `finetune` | `uv sync --extra finetune` | 07 · Fine-tuning (PEFT, TRL). Training needs an NVIDIA GPU. |
+| `whisper` | `uv sync --extra whisper` | Whisper transcription (needs `ffmpeg` installed) |
+| all of them | `uv sync --all-extras` | Everything |
+
+Combine extras like this: `uv sync --extra agents --extra eval`.
+
+### Notes
+
+- **CrewAI Trip Planner** has its own environment because it pins an early CrewAI release: `cd 05-Agents/04-CrewAI-Trip-Planner && uv run main.py`.
+- **GPU notebooks** (Llama 2, Mistral and Gemma fine-tuning; Llama 2 and Mistral inference) were written for Google Colab with a GPU. Open them in Colab: each notebook's first cells install what it needs.
+- Some early notebooks pin old library versions in their `!pip install` cells (for example `langchain==0.0.208`). They still run in Colab as written. Locally, the shared environment uses LangChain 0.3, which still supports the classic `langchain.llms` / `langchain.vectorstores` imports used throughout.
 
 ---
 

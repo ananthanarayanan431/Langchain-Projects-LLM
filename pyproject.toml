@@ -1,0 +1,119 @@
+[project]
+name = "langchain-projects-llm"
+version = "0.1.0"
+description = "A step-by-step learning path of LLM projects with LangChain, LlamaIndex, Gemini, agents, evaluation and fine-tuning"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.12"
+
+# Core: everything needed for stages 01-03 and most of 04 (`uv sync`)
+dependencies = [
+    "llm-config",
+    # LangChain 0.3 still supports the classic `langchain.llms` / `langchain.vectorstores` imports used here
+    "langchain>=0.3,<0.4",
+    "langchain-core>=0.3,<0.4",
+    "langchain-community>=0.3,<0.4",
+    "langchain-openai>=0.3,<0.4",
+    "langchain-google-genai>=2,<3",
+    "langchain-experimental>=0.3,<0.4",
+    "langchain-text-splitters>=0.3,<0.4",
+    "openai>=1.40",
+    "tiktoken",
+    "google-generativeai",
+    # vector stores
+    "faiss-cpu",
+    "chromadb",
+    "pinecone",
+    # documents & data
+    "pypdf",
+    "PyPDF2",
+    "unstructured",
+    "nltk",
+    "pandas>=2.2",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+    "seaborn",
+    "yt-dlp",
+    "youtube-transcript-api",
+    "pytube",
+    # UIs
+    "streamlit",
+    "streamlit-chat",
+    "gradio",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+# Local Hugging Face models (Llama 2, Mistral, Gemma, sentence-transformers). Large download.
+huggingface = [
+    "torch",
+    "transformers",
+    "sentence-transformers",
+    "accelerate",
+    "huggingface-hub",
+    "datasets",
+    "ctransformers",
+]
+# LlamaIndex (stage 03)
+llamaindex = [
+    "llama-index",
+    "llama-index-llms-google-genai",
+    "llama-index-embeddings-google-genai",
+    "llama-index-llms-openai",
+    "llama-index-embeddings-openai",
+]
+# Agents (stage 05)
+agents = [
+    "pandasai>=3",
+    "pandasai-openai",
+    "llama-index-llms-groq",
+    "llama-index-llms-anthropic",
+    "llama-index-llms-openai",
+    "llama-index-packs-mixture-of-agents",
+    "nest-asyncio",
+]
+# Evaluation (stage 06)
+eval = [
+    "ragas",
+    "deepeval",
+    "sentry-sdk<3",  # deepeval breaks with sentry-sdk 3.x
+    "llama-index",
+    "llama-index-llms-openai",
+    "llama-index-embeddings-openai",
+]
+# Fine-tuning (stage 07). Training needs an NVIDIA GPU; on Mac/CPU use Google Colab.
+finetune = [
+    "langchain-projects-llm[huggingface]",
+    "peft",
+    "trl",
+    "bitsandbytes; sys_platform == 'linux'",
+]
+# Deployment & apps (stage 08) + Replicate chatbot
+apps = [
+    "fastapi",
+    "uvicorn",
+    "mesop",
+    "yfinance",
+    "plotly",
+    "replicate",
+    "langchain-groq>=0.2,<0.4",
+    "llama-index-llms-groq",
+    "llama-index-llms-openai",
+]
+# Whisper speech-to-text (needs ffmpeg installed on your system)
+whisper = ["openai-whisper"]
+
+[dependency-groups]
+# Installed by default: run any notebook locally with `uv run jupyter lab`
+dev = ["jupyterlab", "ipykernel", "ipywidgets"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+llm-config = { path = "shared", editable = true }
+
+[tool.uv.workspace]
+exclude = ["05-Agents/04-CrewAI-Trip-Planner"]
