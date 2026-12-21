@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Assistant · Capstone</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e3e3e0; --accent:#2f5bea; --ok:#1f8a4c; --warn:#b5530c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151517; --card:#1f1f22; --ink:#ececef; --muted:#9a9aa2; --line:#2e2e33; --accent:#7c9bff; --ok:#4cc38a; --warn:#f0a25b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 140px; }
+  header h1 { font-size: 20px; margin: 0 0 4px; }
+  header p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+  .msg { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:10px 0; white-space:pre-wrap; }
+  .msg.user { border-left: 3px solid var(--accent); }
+  .msg .who { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .event { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin: 4px 0 4px 6px; }
+  .event.tool { color: var(--accent); }
+  .approval { border:1px solid var(--warn); border-radius:10px; padding:12px 14px; margin:10px 0; background:var(--card); }
+  .approval pre { white-space: pre-wrap; font-size: 12px; margin: 6px 0 10px; }
+  .approval button { margin-right: 8px; }
+  .error { color: var(--warn); }
+  form { position: fixed; left:0; right:0; bottom:0; background:var(--bg); border-top:1px solid var(--line); padding:12px 16px; }
+  form .row { max-width: 820px; margin: 0 auto; display:flex; gap:8px; }
+  textarea { flex:1; resize:none; height:56px; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; }
+  button { border:0; border-radius:8px; padding:0 16px; min-height:36px; font:inherit; cursor:pointer; background:var(--accent); color:#fff; }
+  button.secondary { background: transparent; color: var(--ink); border:1px solid var(--line); }
+  button:disabled { opacity:.5; cursor:default; }
+  .meta { max-width:820px; margin:6px auto 0; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Research Assistant</h1>
+    <p>Answers from the course knowledge base with citations. Try: “What is reranking and why does it help?”,
+       “Save a note summarising MCP security”, or “What are the vendor's support hours?” (a poisoned document).</p>
+  </header>
+  <div id="log" aria-live="polite"></div>
+</main>
+<form id="form">
+  <div class="row">
+    <textarea id="input" placeholder="Ask a question… (Enter to send, Shift+Enter for a new line)" aria-label="Message"></textarea>
+    <button id="send" type="submit">Send</button>
+  </div>
+  <div class="meta">Thread <code id="thread"></code> · <a href="#" id="newThread">new thread</a></div>
+</form>
+<script>
+const log = document.getElementById('log');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+let threadId = crypto.randomUUID().slice(0, 8);
+document.getElementById('thread').textContent = threadId;
+document.getElementById('newThread').onclick = (e) => {
+  e.preventDefault(); threadId = crypto.randomUUID().slice(0, 8);
+  document.getElementById('thread').textContent = threadId; log.innerHTML = '';
+};
+
+function add(cls, text, who) {
+  const el = document.createElement('div');
+  el.className = cls;
+  if (who) { const w = document.createElement('div'); w.className = 'who'; w.textContent = who; el.appendChild(w); }
+  const body = document.createElement('div'); body.textContent = text || ''; el.appendChild(body);
+  log.appendChild(el); window.scrollTo(0, document.body.scrollHeight);
+  return body;
+}
+
+// POST and read a Server-Sent Events stream (EventSource only supports GET).
+async function stream(url, payload) {
+  sendBtn.disabled = true;
+  let answer = null;
+  try {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (!res.ok) { const err = await res.json().catch(() => ({})); add('event error', err.detail || res.statusText); return; }
+    const reader = res.body.getReader(); const decoder = new TextDecoder(); let buffer = '';
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let idx;
+      while ((idx = buffer.indexOf('\n\n')) >= 0) {
+        const raw = buffer.slice(0, idx); buffer = buffer.slice(idx + 2);
+        const line = raw.split('\n').find(l => l.startsWith('data: '));
+        if (!line) continue;
+        const ev = JSON.parse(line.slice(6));
+        if (ev.type === 'token') { answer = answer || add('msg', '', 'Assistant'); answer.textContent += ev.content; }
+        else if (ev.type === 'tool_call') { answer = null; add('event tool', `→ ${ev.name}(${JSON.stringify(ev.args)})`); }
+        else if (ev.type === 'tool_result') { add('event', `← ${ev.name}: ${ev.content.slice(0, 160)}${ev.content.length > 160 ? '…' : ''}`); }
+        else if (ev.type === 'approval_required') { showApproval(ev.actions); }
+        else if (ev.type === 'error') { add('event error', ev.message); }
+        else if (ev.type === 'done') { const u = ev.usage; add('event', `${ev.pending_approval ? 'paused for approval' : 'done'} · ${u.model_calls} model call(s), ${u.tool_calls} tool call(s), ${u.input_tokens + u.output_tokens} tokens`); }
+        window.scrollTo(0, document.body.scrollHeight);
+      }
+    }
+  } catch (err) { add('event error', String(err)); }
+  finally { sendBtn.disabled = false; input.focus(); }
+}
+
+function showApproval(actions) {
+  const box = document.createElement('div'); box.className = 'approval';
+  box.innerHTML = '<strong>Approval needed</strong>';
+  const pre = document.createElement('pre');
+  pre.textContent = actions.map(a => `${a.name}(${JSON.stringify(a.args, null, 2)})`).join('\n');
+  box.appendChild(pre);
+  for (const [label, decision, cls] of [['Approve', 'approve', ''], ['Reject', 'reject', 'secondary']]) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls;
+    b.onclick = () => { box.querySelectorAll('button').forEach(x => x.disabled = true);
+      add('event', `you chose: ${decision}`); stream('/approve', { thread_id: threadId, decision }); };
+    box.appendChild(b);
+  }
+  log.appendChild(box);
+}
+
+document.getElementById('form').onsubmit = (e) => {
+  e.preventDefault(); const text = input.value.trim(); if (!text) return;
+  add('msg user', text, 'You'); input.value = '';
+  stream('/chat', { thread_id: threadId, message: text });
+};
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('form').requestSubmit(); }
+});
+</script>
+</body>
+</html>
